@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 1: The Waiter | Kids Code and Play</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;800&family=Silkscreen&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful, brave, kid-first; one question per screen, no lecturing.
+IDEA: a pixel trail up the Rockies; each lesson step is a peak you climb.
+PICTURE: night-sky band with pixel mountains; the trail fills as kids advance.
+COLOUR and TYPE: Prairie Pixel: navy night, cream, chinook gold, pine accent; Fredoka / Nunito Sans / Silkscreen / JetBrains Mono.
+LAYOUT: one calm column (max 760px), big tap targets, sticky trail on top.
+*/
+:root{--night:#0f1a3a;--night2:#18254d;--cream:#f6efdc;--gold:#f2b33d;--pine:#3fae7a;--rose:#ff7b6b;--ink:#0f1a3a;--muted:#b9c1da;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(28px,4.6vw,38px)}
+.tag{font-family:Silkscreen,monospace;font-size:14px;color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:var(--night)}
+.sky{position:relative;height:118px;overflow:hidden;background:linear-gradient(#0b1430,#18254d)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.trail{display:flex;gap:6px;padding:8px max(4vw,14px);background:var(--night2);border-bottom:2px solid #24356a}
+.trail button{flex:1;height:12px;border:0;border-radius:2px;background:#2b3d75;cursor:pointer;padding:0}
+.trail button.done{background:var(--gold)}.trail button.on{background:var(--cream)}
+main{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 120px}
+.step{display:none}.step.on{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.packet{animation:none!important}}
+p.lead{font-size:19px;color:var(--cream)}
+.card{background:var(--night2);border:2px solid #2b3d75;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:10px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream)}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream);font:600 17px "Nunito Sans",sans-serif;cursor:pointer}
+.opt b{font-family:Silkscreen,monospace;font-weight:400;color:var(--gold);flex:none;width:26px}
+.opt.picked{border-color:var(--gold);background:#2a2b3f}
+.opt.right{border-color:var(--pine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--gold);color:var(--ink);font:700 17px Fredoka,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid #3a4f8f}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.say{margin-top:12px;padding:12px 14px;border-radius:10px;background:#0b1430;border-left:4px solid var(--gold)}
+.say.good{border-color:var(--pine)}.say.bad{border-color:var(--rose)}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:2px solid #2b3d75}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center;margin:18px 0;position:relative}
+.node{background:#0b1430;border:2px solid #3a4f8f;border-radius:12px;padding:14px 8px;text-align:center;font-weight:800}
+.node small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.lane{grid-column:1/-1;height:10px;position:relative;background:#24356a;border-radius:6px;overflow:hidden}
+.packet{position:absolute;top:0;width:22%;height:100%;background:var(--gold);animation:go 3.2s ease-in-out infinite alternate}
+@keyframes go{from{left:0}to{left:78%}}
+.code{font:15px/1.6 "JetBrains Mono",monospace;background:#070d22;color:#e8ecff;border:2px solid #3a4f8f;border-radius:12px;padding:14px;width:100%;min-height:210px;tab-size:4;white-space:pre}
+.out{font:15px/1.6 "JetBrains Mono",monospace;background:#070d22;border-radius:12px;padding:14px;min-height:56px;white-space:pre-wrap;margin-top:10px;border:2px dashed #2b3d75}
+.out.err{color:#ffb3a8}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:8px 6px;border-bottom:1px solid #2b3d75;text-align:left}
+td.n{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.small{font-size:14px;color:var(--muted)}
+.stars{display:flex;gap:8px}.stars button{width:52px;height:52px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--gold);font-size:26px;cursor:pointer}
+.stars button.on{background:var(--gold);color:var(--ink)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(15,26,58,.96);border-top:2px solid #24356a;padding:12px max(4vw,14px);display:flex;justify-content:space-between;gap:10px;z-index:5}
+nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.sky{height:84px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sky" aria-hidden="true">
+    <svg viewBox="0 0 800 120" preserveAspectRatio="none">
+      <g fill="#f6efdc" opacity=".8"><rect x="60" y="18" width="3" height="3"/><rect x="190" y="34" width="2" height="2"/><rect x="330" y="12" width="3" height="3"/><rect x="470" y="28" width="2" height="2"/><rect x="610" y="14" width="3" height="3"/><rect x="730" y="38" width="2" height="2"/></g>
+      <rect x="690" y="16" width="18" height="18" fill="#f2b33d"/>
+      <path fill="#24356a" d="M0 120V84h40v-8h20v-12h20v-10h20v10h20v14h30v-20h20v-14h20v-12h20v12h20v18h30v16h30v-26h20v-16h20v-14h20v14h20v20h40v-12h30v-18h20v-10h20v10h20v22h30v-8h40v18h50v-14h40v-8h30V120z"/>
+      <path fill="#3a4f8f" d="M0 120v-16h60v-10h40v-8h40v10h60v-6h40v-12h40v12h60v10h60v-14h40v-8h40v10h50v12h60v-8h40v10h70v-6h60v26z"/>
+      <path fill="#f6efdc" d="M120 54h20v10h-20zM300 42h20v12h-20zM530 50h20v10h-20z" opacity=".85"/>
+    </svg>
+  </div>
+  <div class="trail" id="trail" aria-label="Lesson steps"></div>
+</header>
+
+<main>
+  <!-- 0 JOIN -->
+  <section class="step" data-title="Join">
+    <span class="tag">Kids Code and Play · Session 1</span>
+    <h1>The Waiter</h1>
+    <p class="lead">Today you'll find out how apps get answers from far away. First, tell us who's climbing.</p>
+    <div class="card">
+      <label for="nm">Your first name</label>
+      <input id="nm" type="text" maxlength="30" autocomplete="off" placeholder="First name only">
+      <label for="tm">Your team</label>
+      <select id="tm"><option value="">Pick your team</option><option>Team 1</option><option>Team 2</option><option>Team 3</option><option>Team 4</option><option>Team 5</option><option>Team 6</option><option>Not sure yet</option></select>
+      <div class="row" style="margin-top:18px"><button class="btn" id="join">Let's go</button></div>
+      <p class="small" style="margin-top:12px">Only your first name stays on this device. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- 1 CONUNDRUM -->
+  <section class="step" data-title="Conundrum">
+    <span class="tag">Conundrum</span>
+    <h2>The Lake</h2>
+    <p>Watch the story. Then decide: who is <em>most</em> to blame?</p>
+    <div class="video"><iframe id="yt" title="The Lake Conundrum" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <p class="small">Video not playing? <a href="https://www.youtube.com/watch?v=2QcnAehFwR4&amp;t=5s">Open it on YouTube</a>, or watch on Zoom.</p>
+    <div class="opts" data-q="conundrum" data-opts='["The company","The scientists","The puppetmaster","The media","The politicians","The voters"]'></div>
+    <label for="why1">Why? (one sentence)</label>
+    <textarea id="why1" maxlength="400" placeholder="I think... because..."></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" data-send="conundrum" data-why="why1">Lock in my answer</button></div>
+    <div class="say" hidden data-said="conundrum">Locked in. There's no wrong first answer. Type your letter in the Zoom chat and get ready to defend it!</div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="step" data-title="Problem">
+    <span class="tag">The everyday problem</span>
+    <h2>You're starving at a restaurant.</h2>
+    <p class="lead">How does the food get from the kitchen to your table?</p>
+    <div class="opts" data-q="restaurant" data-opts='["Walk into the kitchen and cook it yourself","Yell your order at the chef from your seat","Tell the waiter, who tells the kitchen","Wait and hope food shows up"]'></div>
+    <div class="row"><button class="btn" data-send="restaurant">Vote</button></div>
+    <div class="say" hidden data-said="restaurant">Vote counted! Type your letter in the Zoom chat. Most people pick C, the waiter. But why don't restaurants just let you walk into the kitchen? Think about it...</div>
+  </section>
+
+  <!-- 3 WAITER GAME -->
+  <section class="step" data-title="Waiter game">
+    <span class="tag">Try it</span>
+    <h2>Order from the Weather Kitchen</h2>
+    <p>This kitchen knows the temperature in lots of cities right now. But the waiter is <em>picky</em>. He only takes orders written a certain way. Can you crack his rule?</p>
+    <div class="card">
+      <label for="order">Your order to the waiter</label>
+      <textarea id="order" maxlength="200" placeholder="Write your order here"></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" id="sendOrder">Give it to the waiter</button><span class="small" id="tries"></span></div>
+      <div class="say" hidden id="waiter"></div>
+    </div>
+  </section>
+
+  <!-- 4 REVEAL -->
+  <section class="step" data-title="API">
+    <span class="tag">The tool shows up</span>
+    <h2>That waiter has a name: an <span style="color:var(--gold)">API</span></h2>
+    <p>An API is a messenger between two programs. Your app sends a <b>request</b> (the order). The API carries it to the server (the kitchen). The answer comes back as a <b>response</b>. The rules for how to order are called the <b>docs</b>, like the waiter's rule you just cracked.</p>
+    <div class="flow" aria-label="Request goes from app to API to server, response comes back">
+      <div class="node">App<small>you, ordering</small></div>
+      <div class="node">API<small>the waiter</small></div>
+      <div class="node">Server<small>the kitchen</small></div>
+      <div class="lane"><div class="packet"></div></div>
+    </div>
+    <p><b>Quick check:</b> in a weather app, which part is the kitchen?</p>
+    <div class="opts" data-q="check" data-answer="2" data-opts='["The phone screen","The weather icon","The weather company’s computers","The person holding the phone"]'></div>
+    <div class="row"><button class="btn" data-send="check">Check</button></div>
+    <div class="say" hidden data-said="check"></div>
+  </section>
+
+  <!-- 5 CODE -->
+  <section class="step" data-title="Code">
+    <span class="tag">KCAP Python · real code</span>
+    <h2>Now you be the app</h2>
+    <p>This is real Python. The <code>order</code> is your request to the weather API. Press <b>Run</b>, then change the city using the table below.</p>
+    <textarea class="code" id="code" spellcheck="false" autocapitalize="off" aria-label="Python code"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="run" disabled>Loading Python…</button><button class="btn ghost" id="reset">Reset code</button></div>
+    <div class="out" id="out" aria-live="polite">Your answer will show up here.</div>
+    <div class="card">
+      <b>Remix: try another city</b>
+      <table><thead><tr><th>City</th><th style="text-align:right">latitude</th><th style="text-align:right">longitude</th><th></th></tr></thead><tbody id="cities"></tbody></table>
+      <p class="small">Tap "Use" to swap the city into your code, or type the numbers yourself.</p>
+    </div>
+  </section>
+
+  <!-- 6 YOUR TURN -->
+  <section class="step" data-title="Your turn">
+    <span class="tag">Where it lives · your turn</span>
+    <h2>APIs are everywhere</h2>
+    <p>Weather apps, maps, "Log in with Google", game leaderboards, even ordering pizza. Every time an app gets an answer from somewhere else, a waiter is carrying the order.</p>
+    <label for="exit">Name one app you think uses an API. What does it ask for?</label>
+    <textarea id="exit" maxlength="400" placeholder="I think ___ uses an API to get ___"></textarea>
+    <label>How was today?</label>
+    <div class="stars" id="stars"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" data-send="exit" data-why="exit">I'm done</button></div>
+    <div class="say good" hidden data-said="exit">Thanks! Share your app idea in the Zoom chat. See you in breakout rooms. Build it. Break it. Fix it.</div>
+    <div class="card">
+      <b>At home this week</b>
+      <p style="margin:6px 0 12px">Six practice missions: change the city, order two things at once, break it and fix it, a joke kitchen and a Pokémon kitchen.</p>
+      <a class="btn" href="/practice/session-1.html">Open the practice missions</a>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button class="btn ghost" id="prev">Back</button>
+  <span class="who" id="who"></span>
+  <button class="btn" id="next">Next</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/pyodide@0.29.5/pyodide.js"></script>
+<script>
+{
+const VIDEO_ID = "2QcnAehFwR4", VIDEO_START = 5;
+const CITIES = [["Calgary",51.05,-114.07],["Edmonton",53.55,-113.49],["Toronto",43.65,-79.38],["Vancouver",49.28,-123.12],["Lagos",6.52,3.38],["London",51.51,-0.13],["Tokyo",35.68,139.69],["Nairobi",-1.29,36.82],["Sydney",-33.87,151.21],["Reykjavik",64.15,-21.94]];
+const STARTER = `import requests
+
+url = "https://api.open-meteo.com/v1/forecast"
+order = {"latitude": 51.05, "longitude": -114.07,
+         "current": "temperature_2m"}
+
+answer = requests.get(url, params=order).json()
+print(answer["current"]["temperature_2m"])
+`;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const steps = $$(".step");
+let cur = 0, me = {name:"", team:""}, picks = {}, stars = 0, tries = 0;
+const store = { get(k){try{return JSON.parse(localStorage.getItem("kcap1-"+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem("kcap1-"+k,JSON.stringify(v))}catch(e){}} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* trail + navigation */
+$("#trail").innerHTML = steps.map((s,i)=>`<button aria-label="Step ${i+1}: ${s.dataset.title}" data-i="${i}"></button>`).join("");
+function go(i){
+  if (i>0 && !me.name){ i=0; }
+  cur = Math.max(0, Math.min(steps.length-1, i));
+  steps.forEach((s,k)=>s.classList.toggle("on",k===cur));
+  $$("#trail button").forEach((b,k)=>{b.classList.toggle("on",k===cur);b.classList.toggle("done",k<cur)});
+  $("#prev").disabled = cur===0; $("#next").textContent = cur===steps.length-1 ? "Done" : "Next";
+  if (cur===1 && !$("#yt").src) $("#yt").src = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?start=${VIDEO_START}&rel=0`;
+  if (cur>=4) bootPython();
+  store.set("step",cur); window.scrollTo({top:0});
+}
+$("#trail").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(+b.dataset.i)});
+$("#prev").onclick = ()=>go(cur-1);
+$("#next").onclick = ()=>go(cur+1);
+document.addEventListener("keydown",e=>{ if(e.target.matches("input,textarea,select")) return; if(e.key==="ArrowRight") go(cur+1); if(e.key==="ArrowLeft") go(cur-1); });
+
+/* join */
+function showWho(){ $("#who").textContent = me.name ? `${me.name} · ${me.team}` : "Not signed in yet"; }
+$("#join").onclick = ()=>{
+  const n = $("#nm").value.trim().split(/\s+/)[0] || "", t = $("#tm").value;
+  if (!n){ $("#nm").focus(); return; }
+  me = {name:n.slice(0,30), team:t||"Not sure yet"}; store.set("me",me); showWho(); go(1);
+};
+
+/* multiple-choice blocks */
+$$(".opts").forEach(box=>{
+  const q = box.dataset.q, opts = JSON.parse(box.dataset.opts);
+  box.innerHTML = opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCDEF"[i]}</b><span>${o}</span></button>`).join("");
+  box.addEventListener("click",e=>{
+    const b=e.target.closest(".opt"); if(!b) return;
+    box.querySelectorAll(".opt").forEach(x=>x.classList.remove("picked")); b.classList.add("picked");
+    picks[q] = +b.dataset.i;
+  });
+});
+$$("[data-said]").forEach(s=>s.dataset.msg=s.textContent);
+$$("[data-send]").forEach(btn=>btn.addEventListener("click",()=>{
+  const q = btn.dataset.send, box = document.querySelector(`.opts[data-q="${q}"]`), say = document.querySelector(`[data-said="${q}"]`);
+  const why = btn.dataset.why ? $("#"+btn.dataset.why).value.trim() : "";
+  if (box && picks[q]===undefined){ say.hidden=false; say.className="say bad"; say.textContent="Pick an answer first!"; return; }
+  if (q==="exit" && !why && !stars){ say.hidden=false; say.className="say bad"; say.textContent="Write your answer or tap a star first!"; return; }
+  say.hidden=false;
+  if (q==="check"){
+    const right = picks[q]===+box.dataset.answer;
+    box.querySelectorAll(".opt")[+box.dataset.answer].classList.toggle("right", right);
+    say.className = "say "+(right?"good":"bad");
+    say.textContent = right ? "Yes! The weather company's computers are the kitchen. The app never goes in there. It just sends orders." : "Not quite. The kitchen is where the answer gets made. Where does the temperature actually come from? Try again.";
+  } else { say.className = "say good"; say.textContent = say.dataset.msg; }
+}));
+
+/* waiter game: rule is  CITY: <name> / WANT: temperature */
+const RULE = /^\s*CITY:\s*([A-Za-z .'-]+?)\s*(?:\/|\n)\s*WANT:\s*temperature\s*$/;
+$("#sendOrder").onclick = async ()=>{
+  const txt = $("#order").value, w = $("#waiter"); tries++;
+  $("#tries").textContent = `Tries: ${tries}`; w.hidden=false;
+  const m = txt.match(RULE);
+  if (!m){
+    w.className="say bad";
+    const hints = ["Waiter: \"Sorry, I can't take that order.\"","Waiter: \"Nope. I only take orders written MY way.\"","Waiter: \"Hint: start with CITY: and the city name...\"","Waiter: \"Almost! Try exactly:  CITY: Calgary / WANT: temperature\""];
+    w.textContent = hints[Math.min(tries-1,hints.length-1)]; return;
+  }
+  const city = CITIES.find(c=>c[0].toLowerCase()===m[1].trim().toLowerCase());
+  if (!city){ w.className="say bad"; w.textContent=`Waiter: "Our kitchen doesn't know ${m[1].trim()}. Try: ${CITIES.slice(0,5).map(c=>c[0]).join(", ")}..."`; return; }
+  w.className="say"; w.textContent="Waiter walks to the kitchen...";
+  try{
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city[1]}&longitude=${city[2]}&current=temperature_2m`);
+    const d = await r.json();
+    w.className="say good"; w.textContent=`Waiter: "Here you go! Right now in ${city[0]} it's ${d.current.temperature_2m}°C." You cracked the rule in ${tries} ${tries===1?"try":"tries"}!`;
+  }catch(e){ w.className="say bad"; w.textContent="The kitchen isn't answering (internet trouble). Your order was perfect though!"; }
+};
+
+/* Python (Pyodide) */
+const code = $("#code"); code.value = store.get("code") || STARTER;
+code.addEventListener("input",()=>store.set("code",code.value));
+code.addEventListener("keydown",e=>{ if(e.key==="Tab"){ e.preventDefault(); const s=code.selectionStart; code.setRangeText("    ",s,code.selectionEnd,"end"); } });
+$("#reset").onclick = ()=>{ code.value=STARTER; store.set("code",STARTER); };
+$("#cities").innerHTML = CITIES.map((c,i)=>`<tr><td>${c[0]}</td><td class="n">${c[1]}</td><td class="n">${c[2]}</td><td style="text-align:right"><button class="btn ghost" style="min-height:40px;padding:4px 12px" data-c="${i}">Use</button></td></tr>`).join("");
+$("#cities").addEventListener("click",e=>{
+  const b=e.target.closest("[data-c]"); if(!b) return; const c=CITIES[+b.dataset.c];
+  code.value = code.value.replace(/"latitude":\s*-?[\d.]+/,`"latitude": ${c[1]}`).replace(/"longitude":\s*-?[\d.]+/,`"longitude": ${c[2]}`);
+  store.set("code",code.value);
+});
+const REQUESTS_PY = `
+import json as _json
+from urllib.parse import urlencode as _urlencode
+from js import XMLHttpRequest as _XHR
+
+class RequestException(Exception): pass
+class ConnectionError(RequestException): pass
+
+class Response:
+    def __init__(self, url, status_code, text):
+        self.url, self.status_code, self.text = url, status_code, text
+        self.ok = 200 <= status_code < 400
+    def json(self):
+        try:
+            return _json.loads(self.text)
+        except ValueError:
+            raise ValueError("The kitchen did not send back JSON data")
+
+def get(url, params=None, headers=None, timeout=None):
+    full = url
+    if params:
+        full += ("&" if "?" in url else "?") + _urlencode(params)
+    xhr = _XHR.new()
+    xhr.open("GET", full, False)
+    for k, v in (headers or {}).items():
+        xhr.setRequestHeader(k, v)
+    try:
+        xhr.send()
+    except Exception:
+        raise ConnectionError(f"Could not reach {full}")
+    if xhr.status == 0:
+        raise ConnectionError(f"Could not reach {full}")
+    return Response(full, xhr.status, xhr.responseText)
+`;
+let py=null, booting=false;
+async function bootPython(){
+  if (py||booting) return; booting=true;
+  try{ py = await loadPyodide(); py.FS.writeFile("/home/pyodide/requests.py", REQUESTS_PY); $("#run").disabled=false; $("#run").textContent="▶ Run"; }
+  catch(e){ $("#run").textContent="Python didn't load"; $("#out").textContent="Python couldn't load. Check your internet and refresh the page."; }
+}
+function friendly(msg){
+  const last = msg.trim().split("\n").pop();
+  const tips = [[/NameError: name '(\w+)'/,m=>`Python doesn't know the word "${m[1]}". Check the spelling. Python cares about capital letters too!`],
+    [/SyntaxError/,()=>"Something's off with the punctuation. Look for a missing quote \", bracket ( ) { } or comma."],
+    [/IndentationError/,()=>"The spaces at the start of a line are mixed up. Line them up with the line above."],
+    [/KeyError: '(\w+)'/,m=>`The answer doesn't have a part called "${m[1]}". Did you change the order or the print line? Try print(answer) to see what came back.`],
+    [/ConnectionError|JSONDecodeError|ValueError/,()=>"The kitchen didn't send back a proper answer. Check the URL and the latitude and longitude numbers."]];
+  for (const [re,f] of tips){ const m=last.match(re); if(m) return "Oops! "+f(m)+"\n\n("+last+")"; }
+  return "Oops! "+last;
+}
+$("#run").onclick = ()=>{
+  if (!py) return; const out=$("#out"), btn=$("#run"); out.className="out"; out.textContent="Running…"; btn.disabled=true;
+  setTimeout(()=>{
+    let buf=""; const g = py.globals.get("dict")();
+    py.setStdout({batched:s=>buf+=s+"\n"}); py.setStderr({batched:s=>buf+=s+"\n"});
+    try{ py.runPython(code.value, {globals:g}); out.textContent = buf || "(Your code ran, but didn't print anything.)"; }
+    catch(e){ out.className="out err"; out.textContent = (buf ? buf+"\n" : "") + friendly(String(e.message||e)); }
+    g.destroy(); btn.disabled=false;
+  }, 30);
+};
+
+/* stars */
+$("#stars").innerHTML = [1,2,3,4,5].map(n=>`<button aria-label="${n} star${n>1?"s":""}" data-s="${n}">★</button>`).join("");
+$("#stars").addEventListener("click",e=>{const b=e.target.closest("[data-s]"); if(!b) return; stars=+b.dataset.s; $$("#stars button").forEach((x,i)=>x.classList.toggle("on",i<stars));});
+
+/* restore */
+const saved = store.get("me"); if (saved && saved.name){ me=saved; $("#nm").value=me.name; $("#tm").value=me.team; }
+showWho(); go(saved && saved.name ? (store.get("step")||0) : 0);
+}
+</script>
+</body>
+</html>
