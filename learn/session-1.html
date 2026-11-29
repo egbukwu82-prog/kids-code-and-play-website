@@ -131,10 +131,12 @@ nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hid
     <h2>Order from the Weather Kitchen</h2>
     <p>This kitchen knows the temperature in lots of cities right now. But the waiter is <em>picky</em>. He only takes orders written a certain way. Can you crack his rule?</p>
     <div class="card">
+      <p class="small" style="margin:0 0 6px">Think like a waiter: what two things does he need to know to bring you the temperature? You get <b>2 tries</b>.</p>
       <label for="order">Your order to the waiter</label>
       <textarea id="order" maxlength="200" placeholder="Write your order here"></textarea>
-      <div class="row" style="margin-top:12px"><button class="btn" id="sendOrder">Give it to the waiter</button><span class="small" id="tries"></span></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="sendOrder">Give it to the waiter</button><span class="small" id="tries">Tries: 0 of 2</span></div>
       <div class="say" hidden id="waiter"></div>
+      <div class="row" hidden id="useRow" style="margin-top:10px"><button class="btn ghost" id="useOrder">Use this order</button></div>
     </div>
   </section>
 
@@ -266,26 +268,47 @@ $$("[data-send]").forEach(btn=>btn.addEventListener("click",()=>{
   } else { say.className = "say good"; say.textContent = say.dataset.msg; }
 }));
 
-/* waiter game: rule is  CITY: <name> / WANT: temperature */
-const RULE = /^\s*CITY:\s*([A-Za-z .'-]+?)\s*(?:\/|\n)\s*WANT:\s*temperature\s*$/;
-$("#sendOrder").onclick = async ()=>{
-  const txt = $("#order").value, w = $("#waiter"); tries++;
-  $("#tries").textContent = `Tries: ${tries}`; w.hidden=false;
-  const m = txt.match(RULE);
-  if (!m){
-    w.className="say bad";
-    const hints = ["Waiter: \"Sorry, I can't take that order.\"","Waiter: \"Nope. I only take orders written MY way.\"","Waiter: \"Hint: start with CITY: and the city name...\"","Waiter: \"Almost! Try exactly:  CITY: Calgary / WANT: temperature\""];
-    w.textContent = hints[Math.min(tries-1,hints.length-1)]; return;
-  }
-  const city = CITIES.find(c=>c[0].toLowerCase()===m[1].trim().toLowerCase());
-  if (!city){ w.className="say bad"; w.textContent=`Waiter: "Our kitchen doesn't know ${m[1].trim()}. Try: ${CITIES.slice(0,5).map(c=>c[0]).join(", ")}..."`; return; }
+/* waiter game: rule is  CITY: <name> / WANT: temperature. Two tries, then the answer is shown. */
+const RULE = /^\s*CITY\s*:\s*([A-Za-z .'-]+?)\s*(?:\/|,|\n)\s*WANT\s*:\s*temperature\s*$/i;
+const ANSWER = "CITY: Calgary / WANT: temperature";
+let revealed = false, solved = false;
+async function serve(city, first){
+  const w = $("#waiter");
   w.className="say"; w.textContent="Waiter walks to the kitchen...";
   try{
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city[1]}&longitude=${city[2]}&current=temperature_2m`);
     const d = await r.json();
-    w.className="say good"; w.textContent=`Waiter: "Here you go! Right now in ${city[0]} it's ${d.current.temperature_2m}°C." You cracked the rule in ${tries} ${tries===1?"try":"tries"}!`;
+    w.className="say good";
+    w.textContent = `Waiter: "Here you go! Right now in ${city[0]} it's ${d.current.temperature_2m}°C." ` +
+      (revealed ? "That's the rule: say WHERE (the city) and WHAT you want. Try another city, like Tokyo or Lagos!" : first ? `You cracked the rule in ${tries} ${tries===1?"try":"tries"}! Try another city, like Tokyo or Lagos.` : "Try another city!");
   }catch(e){ w.className="say bad"; w.textContent="The kitchen isn't answering (internet trouble). Your order was perfect though!"; }
+}
+$("#sendOrder").onclick = ()=>{
+  const txt = $("#order").value.trim(), w = $("#waiter"); w.hidden=false;
+  if (!txt){ w.className="say bad"; w.textContent="Write an order first!"; return; }
+  const m = txt.match(RULE);
+  if (m){
+    const city = CITIES.find(c=>c[0].toLowerCase()===m[1].trim().toLowerCase());
+    if (!city){ w.className="say bad"; w.textContent=`Waiter: "Good order! But our kitchen doesn't know ${m[1].trim()}. Pick one of these: ${CITIES.map(c=>c[0]).join(", ")}."`; return; }
+    if (!revealed && !solved) tries++;
+    const first = !solved; solved = true;
+    $("#tries").textContent = revealed ? "Answer shown" : `Tries: ${tries} of 2`;
+    serve(city, first); return;
+  }
+  if (revealed || solved){ w.className="say bad"; w.textContent=`Waiter: "Write it exactly like this: ${ANSWER}" (you can change Calgary to another city).`; return; }
+  tries++;
+  $("#tries").textContent = `Tries: ${tries} of 2`;
+  w.className="say bad";
+  if (tries === 1){
+    w.textContent = 'Waiter: "Sorry, I can\'t take that order. I need two things: WHERE (which city) and WHAT you want (the temperature). Write it like this: CITY: ___ / WANT: ___"';
+  } else {
+    revealed = true;
+    $("#tries").textContent = "Answer shown";
+    w.innerHTML = `Waiter: "Here's my secret rule. Write your order exactly like this:"<br><b style="font-family:JetBrains Mono,monospace;color:var(--gold)">${ANSWER}</b><br>That rule is the API's <b>docs</b>: every API has a way you must ask.`;
+    $("#useRow").hidden = false;
+  }
 };
+$("#useOrder").onclick = ()=>{ $("#order").value = ANSWER; $("#useRow").hidden = true; $("#sendOrder").click(); };
 
 /* Python (Pyodide) */
 const code = $("#code"); code.value = store.get("code") || STARTER;
