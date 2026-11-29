@@ -182,7 +182,7 @@ print(answer["setup"])
 `,
    check:r=>r.ok && r.out.trim().split("\n").filter(Boolean).length>=2},
   {t:"Bonus: Pokémon kitchen", s:"Pick your own Pokémon",
-   p:"This kitchen knows every Pokémon. The name goes at the end of the URL. Swap Pikachu for your favourite, all lowercase.",
+   p:"This kitchen knows every Pokémon. The name goes at the end of the URL. Swap pikachu for your favourite. Use all lowercase letters and no spaces, like <code>bulbasaur</code> or <code>charmander</code>.",
    g:"Use a Pokémon that isn't Pikachu and print its name and height too.",
    h:"Change <code>pikachu</code> at the end of the URL, e.g. <code>bulbasaur</code>. Then add <code>print(answer[\"height\"])</code>.",
    code:`import requests
@@ -291,6 +291,9 @@ function explain(msg, log){
   if (bad) { let why = ""; try { why = JSON.parse(bad[2] + "").reason || ""; } catch(e) { const m = /"reason"\s*:\s*"([^"]+)/.exec(bad[2]); why = m ? m[1] : ""; }
     kitchen = ` The kitchen said <b>no</b> (error ${bad[1]})${why ? `: “${esc(why)}”` : ""}.`; }
   let m;
+  const nf = log.find(x => x[1] === 404);
+  if (nf) return [`The kitchen doesn't have that (error 404)${at}.`, /pokeapi/.test(nf[0]) ? `Check the Pokémon's name at the end of the URL: all lowercase, no spaces, spelled exactly right. Example: <code>bulbasaur</code>, <code>charmander</code>, <code>mr-mime</code>.` : `Check the URL for typos.`];
+  if (/did not send back JSON/.test(last)) return [`The kitchen sent back something that isn't data${at}.`, `Check the URL for typos.`];
   if (m = /^KeyError: (.+)$/.exec(last)) return [`There's no box called ${esc(m[1])} in the answer${at}.`, `${kitchen} Add <code>print(answer)</code> above that line to see what the kitchen really sent back.`];
   if (m = /^NameError: name '(.+)' is not defined/.exec(last)) return [`Python doesn't know what <code>${esc(m[1])}</code> is${at}.`, `Check the spelling. Python cares about capitals too.`];
   if (/^IndentationError/.test(last)) return [`A line starts with the wrong number of spaces${at}.`, `Lines that belong together must start at the same place.`];
