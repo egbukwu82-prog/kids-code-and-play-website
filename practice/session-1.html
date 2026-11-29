@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session 1 practice: The Waiter | Kids Code and Play</title>
+<meta name="description" content="KCAP Python practice for Session 1: APIs. Real Python in your browser. No account, nothing to install.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect width='10' height='10' fill='%23D9501F'/%3E%3Crect x='1' y='1' width='2' height='2' fill='%23E9A92A'/%3E%3Cpath d='M4 4h2v1h1v1h1v1h1v1h1v2H0V8h1V7h1V6h1V5h1z' fill='%2315213B'/%3E%3Crect x='4' y='4' width='2' height='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* VOICE: a friendly workbench, not a lecture. Kids do; the page just keeps score.
+   IDEA: a restaurant order ticket. Each mission is a ticket; the App, the Waiter and the Kitchen light up when code runs.
+   PICTURE: the editor + the order strip (App -> Waiter -> Kitchen) is the picture.
+   COLOUR/TYPE: KCAP site palette (ink navy, sun orange, gold, pine). Pixelify for labels, Atkinson for reading, JetBrains Mono for code.
+   LAYOUT: missions list left, workbench right; stacks on phones with the workbench first. */
+:root{color-scheme:light;--bg:#F4F6FA;--paper:#fff;--ink:#15213B;--muted:#4B5774;--line:#D9DFEA;--sun:#D9501F;--sun-ink:#fff;--gold:#E9A92A;--pine:#1C7558;--sky:#2C5AA6;--tint-sun:#FCEBE3;--tint-pine:#E2F2EB;--tint-gold:#FBF1DC;--code-bg:#15213B;--code-ink:#EDF1F8;
+--f-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;--f-pixel:"Pixelify Sans","Courier New",monospace;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0D1322;--paper:#151D31;--ink:#EDF1F8;--muted:#A5AFC5;--line:#28334D;--sun:#FF7E4A;--sun-ink:#1A0E08;--gold:#F5C25A;--pine:#4CC195;--sky:#86A8EA;--tint-sun:#3A1E14;--tint-pine:#123326;--tint-gold:#33280F;--code-bg:#0A0F1B}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0D1322;--paper:#151D31;--ink:#EDF1F8;--muted:#A5AFC5;--line:#28334D;--sun:#FF7E4A;--sun-ink:#1A0E08;--gold:#F5C25A;--pine:#4CC195;--sky:#86A8EA;--tint-sun:#3A1E14;--tint-pine:#123326;--tint-gold:#33280F;--code-bg:#0A0F1B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);overflow-x:clip}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:3px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;justify-content:space-between;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--paper)}
+.brand{font-weight:700;text-decoration:none;color:var(--ink)}.brand span{color:var(--sun)}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.who label{font-size:15px;color:var(--muted)}
+input[type=text]{font:16px var(--f-body);padding:9px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:12em;min-height:44px}
+.head{padding:clamp(20px,3vw,36px) max(4vw,16px) 8px;max-width:1280px;margin:0 auto}
+.kicker{font-family:var(--f-pixel);font-weight:500;color:var(--sun);font-size:16px;margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:6px 0 10px;text-wrap:balance}
+.lede{max-width:62ch;margin:0;color:var(--muted)}
+.wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;padding:16px max(4vw,16px) 48px;max-width:1280px;margin:0 auto}
+.side,.missions{display:grid;gap:10px;align-content:start}
+.score{font-family:var(--f-pixel);font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--pine);width:0;transition:width .4s}
+.m{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;text-align:left;width:100%;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.m:hover{border-color:var(--muted)}
+.m[aria-current=true]{border-color:var(--sun);box-shadow:4px 4px 0 var(--sun)}
+.m b{display:block;font-size:16px;line-height:1.25}.m small{color:var(--muted);font-size:14px}
+.num{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--tint-gold);font-family:var(--f-pixel);font-weight:700}
+.m.done .num{background:var(--pine);color:#fff}
+.bench{display:grid;gap:14px;align-content:start}
+.ticket{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,24px);display:grid;gap:10px}
+.ticket h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15}
+.ticket p{margin:0;max-width:70ch}
+.goal{background:var(--tint-gold);border-radius:6px;padding:10px 12px}
+.goal b{font-family:var(--f-pixel);font-weight:500}
+.cities{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:14px var(--f-mono);padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
+details summary{cursor:pointer;color:var(--sky);font-weight:700;min-height:32px}
+details p{margin-top:6px}
+.strip{display:grid;grid-template-columns:repeat(5,auto);align-items:center;justify-content:start;gap:8px;font-family:var(--f-pixel);font-size:15px}
+.stop{padding:6px 12px;border-radius:6px;border:2px solid var(--line);background:var(--paper);transition:background .2s,border-color .2s}
+.stop.on{border-color:var(--gold);background:var(--tint-gold)}
+.stop.ok{border-color:var(--pine);background:var(--tint-pine)}
+.stop.bad{border-color:var(--sun);background:var(--tint-sun)}
+.arrow{color:var(--muted)}
+.editor{position:relative;border-radius:10px;overflow:hidden;background:var(--code-bg);border:2px solid var(--code-bg)}
+.edhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:rgba(255,255,255,.06);color:var(--code-ink);font:14px var(--f-mono);flex-wrap:wrap}
+textarea{display:block;width:100%;min-height:250px;resize:vertical;border:0;padding:14px;background:var(--code-bg);color:var(--code-ink);font:15px/1.6 var(--f-mono);tab-size:4;white-space:pre;overflow:auto}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.btn{font:700 17px var(--f-body);padding:10px 22px;border-radius:6px;border:2px solid var(--ink);cursor:pointer;min-height:46px}
+.run{background:var(--sun);color:var(--sun-ink);box-shadow:3px 3px 0 var(--ink)}
+.run:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.run:disabled{opacity:.6;cursor:wait}
+.ghost{background:transparent;color:var(--code-ink);border-color:rgba(255,255,255,.35);font-size:14px;padding:6px 12px;min-height:36px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{font-size:15px;color:var(--muted)}
+.out{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:14px;min-height:96px}
+.out pre{margin:0;font:15px/1.55 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.out .label{font-family:var(--f-pixel);font-size:14px;color:var(--muted);margin-bottom:4px}
+.help{border-radius:8px;padding:12px 14px;background:var(--tint-sun);border-left:6px solid var(--sun)}
+.help b{display:block;margin-bottom:2px}
+.win{border-radius:8px;padding:12px 14px;background:var(--tint-pine);border-left:6px solid var(--pine);font-weight:700}
+.card{display:none;text-align:center;font-family:var(--f-pixel);font-size:20px;padding:14px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.card.show{display:block}
+.foot{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--muted);font-size:15px}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.missions{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.m{padding:8px;min-height:48px;grid-template-columns:30px minmax(0,1fr)}.m b{font-size:14px}.num{width:30px;height:30px}.m small{display:none}}
+@media (max-width:480px){.strip{grid-template-columns:repeat(5,auto);font-size:13px;gap:4px}.stop{padding:5px 7px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Kids Code <span>and</span> Play</a>
+  <div class="who"><label for="name">Your first name</label><input id="name" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Amara"></div>
+</header>
+
+<section class="head">
+  <p class="kicker">Session 1 practice · APIs</p>
+  <h1>The Waiter: order real data with Python</h1>
+  <p class="lede">This is real Python running in your browser. No account, nothing to install. Pick a mission, change the code, press <b>Run</b>. Breaking things is part of the job.</p>
+</section>
+
+<main class="wrap">
+  <nav class="side" aria-label="Missions">
+    <div>
+      <div class="score"><span>Missions</span><span id="count">0 / 6</span></div>
+      <div class="bar"><i id="barfill"></i></div>
+    </div>
+    <div id="mlist" class="missions"></div>
+    <div id="card" class="card" aria-live="polite"></div>
+  </nav>
+
+  <div class="bench">
+    <article class="ticket" id="ticket" aria-live="polite"></article>
+
+    <div class="strip" aria-label="Where your order is">
+      <span class="stop" id="s-app">Your app</span><span class="arrow">→</span>
+      <span class="stop" id="s-waiter">Waiter</span><span class="arrow">→</span>
+      <span class="stop" id="s-kitchen">Kitchen</span>
+    </div>
+
+    <div class="editor">
+      <div class="edhead"><span>main.py</span><button class="btn ghost" id="reset" type="button">Start this mission over</button></div>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn run" id="run" type="button" disabled>Loading Python…</button>
+      <span class="status" id="status">Getting Python ready. This takes a few seconds the first time.</span>
+    </div>
+
+    <div id="feedback"></div>
+    <div class="out"><div class="label">What Python printed</div><pre id="out">Nothing yet. Press Run.</pre></div>
+  </div>
+</main>
+
+<p class="foot">Stuck? Bring it to Sunday's class, that's what it's for. Your progress is saved on this device only. We don't collect anything from this page.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/pyodide@0.29.5/pyodide.js"></script>
+<script>
+{
+const CITIES = [["Toronto",43.65,-79.38],["Vancouver",49.28,-123.12],["Halifax",44.65,-63.57],["Lagos",6.52,3.38],["Tokyo",35.68,139.69],["Reykjavik",64.15,-21.94]];
+const weather = (lat, lon, extra) => `import requests
+
+url = "https://api.open-meteo.com/v1/forecast"
+order = {"latitude": ${lat}, "longitude": ${lon},
+         "current": "temperature_2m"}${extra || ""}
+answer = requests.get(url, params=order).json()
+print(answer["current"]["temperature_2m"])
+`;
+const M = [
+  {t:"Place your first order", s:"Get Calgary's temperature right now",
+   p:"Your app can't go into the kitchen. It hands the waiter an order, and the waiter brings back the answer. The <code>order</code> is the note you hand over.",
+   g:"Press Run and get Calgary's temperature printed.",
+   h:"You don't need to change anything. Just press Run. If you see a number, that's the real temperature in Calgary right now, in °C.",
+   code: weather(51.05, -114.07),
+   check:r=>r.ok && /-?\d/.test(r.out)},
+  {t:"Send the waiter somewhere else", s:"Change the city",
+   p:"Every place on Earth has a latitude and longitude. Change them in the order and the waiter brings back weather from somewhere else. Tap a city to see its numbers.",
+   g:"Get the temperature for any city that isn't Calgary.", cities:true,
+   h:"Change 51.05 and -114.07 to the numbers of another city. Keep the minus sign if the city's number has one.",
+   code: weather(51.05, -114.07),
+   check:r=>r.ok && /-?\d/.test(r.out) && r.reqs.some(u=>/latitude=/.test(u) && !/latitude=51\.05/.test(u))},
+  {t:"Order two things at once", s:"Temperature and wind",
+   p:"Waiters can carry more than one plate. Ask for two things by putting a comma between them: <code>\"temperature_2m,wind_speed_10m\"</code>.",
+   g:"Print the temperature and the wind speed.",
+   h:"Add <code>,wind_speed_10m</code> inside the quotes after temperature_2m. Then add a new line: <code>print(answer[\"current\"][\"wind_speed_10m\"])</code>",
+   code: weather(51.05, -114.07),
+   check:r=>r.ok && r.reqs.some(u=>/wind_speed_10m/.test(decodeURIComponent(u))) && (r.out.match(/-?\d+(\.\d+)?/g)||[]).length>=2},
+  {t:"Break it. Fix it.", s:"When the kitchen says no",
+   p:"Someone spelled the order wrong. Run it first and see what the kitchen says. Then find the mistake and fix it. Real coders do this all day.",
+   g:"Run it, see it fail, then fix it so the temperature prints.",
+   h:"Look very closely at the word inside <code>\"current\"</code>. Compare it with mission 1. One letter is missing. Tip: <code>print(answer)</code> shows exactly what the kitchen sent back.",
+   code: weather(51.05, -114.07).replace('"current": "temperature_2m"','"current": "temprature_2m"'),
+   check:(r,st)=>{ if(!r.ok) st.broke=true; return r.ok && st.broke && /-?\d/.test(r.out); }},
+  {t:"A new kitchen: jokes", s:"Same waiter, different restaurant",
+   p:"APIs are everywhere. This kitchen makes jokes instead of weather. The code already prints the setup. The punchline is in a box called <code>\"delivery\"</code>.",
+   g:"Print the joke's setup and its punchline.",
+   h:"Add a new line at the bottom: <code>print(answer[\"delivery\"])</code>. Press Run again for a new joke.",
+   code:`import requests
+
+url = "https://v2.jokeapi.dev/joke/Pun,Programming?safe-mode&type=twopart"
+answer = requests.get(url).json()
+print(answer["setup"])
+# Now print the punchline!
+`,
+   check:r=>r.ok && r.out.trim().split("\n").filter(Boolean).length>=2},
+  {t:"Bonus: Pokémon kitchen", s:"Pick your own Pokémon",
+   p:"This kitchen knows every Pokémon. The name goes at the end of the URL. Swap Pikachu for your favourite, all lowercase.",
+   g:"Use a Pokémon that isn't Pikachu and print its name and height too.",
+   h:"Change <code>pikachu</code> at the end of the URL, e.g. <code>bulbasaur</code>. Then add <code>print(answer[\"height\"])</code>.",
+   code:`import requests
+
+url = "https://pokeapi.co/api/v2/pokemon/pikachu"
+answer = requests.get(url).json()
+print(answer["name"], "weighs", answer["weight"])
+`,
+   check:r=>r.ok && r.reqs.some(u=>/pokemon\/(?!pikachu\b)[a-z0-9-]+/.test(u)) && /height/.test(r.code)}
+];
+
+const $ = id => document.getElementById(id);
+const KEY = "kcap-practice-s1";
+let saved = {done:[], code:{}, name:"", cur:0};
+try { saved = Object.assign(saved, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} };
+const state = M.map(() => ({}));
+let cur = Math.min(saved.cur || 0, M.length - 1);
+
+function renderList(){
+  $("mlist").innerHTML = M.map((m,i)=>`<button type="button" class="m${saved.done.includes(i)?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="num">${saved.done.includes(i)?"✓":i+1}</span><span><b>${m.t}</b><small>${m.s}</small></span></button>`).join("");
+  const n = saved.done.length;
+  $("count").textContent = `${n} / ${M.length}`;
+  $("barfill").style.width = (n / M.length * 100) + "%";
+  const name = saved.name.trim();
+  $("card").className = "card" + (n ? " show" : "");
+  $("card").textContent = n ? `${name || "You"} · ${n} of ${M.length} missions${n===M.length?" · all done!":""}` : "";
+}
+function renderTicket(){
+  const m = M[cur];
+  $("ticket").innerHTML = `<p class="kicker">Mission ${cur+1}</p><h2>${m.t}</h2><p>${m.p}</p>`+
+    (m.cities ? `<div class="cities">${CITIES.map(c=>`<button type="button" class="chip" data-lat="${c[1]}" data-lon="${c[2]}">${c[0]} ${c[1]}, ${c[2]}</button>`).join("")}</div>` : "")+
+    `<p class="goal"><b>Goal:</b> ${m.g}</p><details><summary>Show me a hint</summary><p>${m.h}</p></details>`;
+  $("code").value = saved.code[cur] ?? m.code;
+  $("feedback").innerHTML = ""; $("out").textContent = "Nothing yet. Press Run.";
+  ["s-app","s-waiter","s-kitchen"].forEach(id=>$(id).className="stop");
+}
+function pick(i){ cur = i; saved.cur = i; save(); renderList(); renderTicket(); }
+
+$("mlist").addEventListener("click", e => { const b = e.target.closest(".m"); if (b) pick(+b.dataset.i); });
+$("ticket").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  const ta = $("code");
+  ta.value = ta.value.replace(/"latitude":\s*-?[\d.]+/, `"latitude": ${c.dataset.lat}`).replace(/"longitude":\s*-?[\d.]+/, `"longitude": ${c.dataset.lon}`);
+  saved.code[cur] = ta.value; save();
+});
+$("reset").addEventListener("click", () => { delete saved.code[cur]; state[cur] = {}; save(); renderTicket(); });
+$("name").value = saved.name;
+$("name").addEventListener("input", e => { saved.name = e.target.value; save(); renderList(); });
+$("code").addEventListener("input", e => { saved.code[cur] = e.target.value; save(); });
+$("code").addEventListener("keydown", e => {
+  if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); document.execCommand("insertText", false, "    "); }
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("run").click(); }
+});
+
+/* A small, honest stand-in for the requests library: same code kids will write in real Python. */
+const REQUESTS_PY = `
+import json as _json
+from urllib.parse import urlencode as _urlencode
+from js import XMLHttpRequest as _XHR, kcapLog as _log
+
+class RequestException(Exception): pass
+class ConnectionError(RequestException): pass
+class HTTPError(RequestException): pass
+
+class Response:
+    def __init__(self, url, status_code, text):
+        self.url, self.status_code, self.text = url, status_code, text
+        self.ok = 200 <= status_code < 400
+    def json(self):
+        try:
+            return _json.loads(self.text)
+        except ValueError:
+            raise ValueError("The kitchen did not send back JSON data")
+    def raise_for_status(self):
+        if not self.ok:
+            raise HTTPError(f"{self.status_code} error from {self.url}")
+    def __repr__(self):
+        return f"<Response [{self.status_code}]>"
+
+def get(url, params=None, headers=None, timeout=None):
+    full = url
+    if params:
+        full += ("&" if "?" in url else "?") + _urlencode(params)
+    xhr = _XHR.new()
+    xhr.open("GET", full, False)
+    for k, v in (headers or {}).items():
+        xhr.setRequestHeader(k, v)
+    try:
+        xhr.send()
+    except Exception:
+        _log.push(_json.dumps([full, 0, ""]))
+        raise ConnectionError(f"Could not reach {full}")
+    _log.push(_json.dumps([full, xhr.status, xhr.responseText[:300]]))
+    if xhr.status == 0:
+        raise ConnectionError(f"Could not reach {full}")
+    return Response(full, xhr.status, xhr.responseText)
+`;
+
+function explain(msg, log){
+  const lines = msg.trim().split("\n"); const last = lines[lines.length-1] || "";
+  const lm = [...msg.matchAll(/File "<exec>", line (\d+)/g)].pop();
+  const at = lm ? ` (line ${lm[1]})` : "";
+  const bad = log.find(x => x[1] >= 400);
+  let kitchen = "";
+  if (bad) { let why = ""; try { why = JSON.parse(bad[2] + "").reason || ""; } catch(e) { const m = /"reason"\s*:\s*"([^"]+)/.exec(bad[2]); why = m ? m[1] : ""; }
+    kitchen = ` The kitchen said <b>no</b> (error ${bad[1]})${why ? `: “${esc(why)}”` : ""}.`; }
+  let m;
+  if (m = /^KeyError: (.+)$/.exec(last)) return [`There's no box called ${esc(m[1])} in the answer${at}.`, `${kitchen} Add <code>print(answer)</code> above that line to see what the kitchen really sent back.`];
+  if (m = /^NameError: name '(.+)' is not defined/.exec(last)) return [`Python doesn't know what <code>${esc(m[1])}</code> is${at}.`, `Check the spelling. Python cares about capitals too.`];
+  if (/^IndentationError/.test(last)) return [`A line starts with the wrong number of spaces${at}.`, `Lines that belong together must start at the same place.`];
+  if (/^SyntaxError/.test(last)) return [`Python couldn't read a line${at}.`, `Check that every quote <code>"</code> and bracket <code>( { [</code> has a partner, and that there's a comma between items in the order.`];
+  if (/ConnectionError/.test(last)) return [`The waiter couldn't find that kitchen${at}.`, `Check the URL for typos. Is your internet working?`];
+  if (/^TypeError/.test(last)) return [`Two things that don't fit together got mixed${at}.`, esc(last)];
+  return [`Something went wrong${at}.`, `${kitchen} Python says: <code>${esc(last)}</code>`];
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stop = (id, cls) => $(id).className = "stop " + cls;
+
+let py = null;
+async function boot(){
+  try {
+    py = await loadPyodide();
+    globalThis.kcapLog = [];
+    py.FS.writeFile("/home/pyodide/requests.py", REQUESTS_PY);
+    $("run").disabled = false; $("run").textContent = "Run ▶";
+    $("status").textContent = "Python is ready. Tip: Ctrl + Enter also runs.";
+  } catch (e) {
+    $("run").textContent = "Python didn't load";
+    $("status").textContent = "Try reloading the page. A laptop or desktop with Chrome, Edge, Firefox or Safari works best.";
+  }
+}
+
+$("run").addEventListener("click", () => {
+  if (!py) return;
+  const btn = $("run"); btn.disabled = true; btn.textContent = "Running…";
+  $("feedback").innerHTML = ""; $("out").textContent = "";
+  stop("s-app","on"); stop("s-waiter","on"); $("s-kitchen").className = "stop";
+  setTimeout(() => {
+    const code = $("code").value, out = [];
+    globalThis.kcapLog = [];
+    py.setStdout({batched: s => out.push(s)}); py.setStderr({batched: s => out.push(s)});
+    py.setStdin({stdin: () => window.prompt("Python is asking:") ?? ""});
+    let err = null; const g = py.globals.get("dict")();
+    try {
+      py.runPython("import sys\nsys.modules.pop('requests', None)");
+      py.runPython(code, {globals: g});
+    } catch (e) { err = String(e.message || e); }
+    g.destroy();
+    const log = globalThis.kcapLog.map(x => JSON.parse(x));
+    const r = {ok: !err, out: out.join("\n"), reqs: log.map(x => x[0]), code};
+    $("out").textContent = r.out || (err ? "(nothing printed before the error)" : "(the code ran but didn't print anything)");
+    if (log.length) stop("s-kitchen", log.some(x => x[1] >= 400 || x[1] === 0) ? "bad" : "ok");
+    stop("s-waiter", err ? "bad" : "ok"); stop("s-app", err ? "bad" : "ok");
+    let html = "";
+    if (err) { const [a,b] = explain(err, log); html += `<div class="help"><b>${a}</b>${b}</div>`; }
+    if (M[cur].check(r, state[cur])) {
+      if (!saved.done.includes(cur)) { saved.done.push(cur); save(); renderList(); }
+      html += `<div class="win">Mission ${cur+1} done! ${cur < M.length-1 ? "Pick the next mission when you're ready." : "You finished every mission. Show us on Sunday!"}</div>`;
+    } else if (!err && cur === 3 && !state[cur].broke) {
+      html += `<div class="help"><b>It worked already?</b>Press “Start this mission over” and run the broken version first.</div>`;
+    }
+    $("feedback").innerHTML = html;
+    btn.disabled = false; btn.textContent = "Run ▶";
+  }, 30);
+});
+
+renderList(); renderTicket(); boot();
+}
+</script>
+</body>
+</html>
