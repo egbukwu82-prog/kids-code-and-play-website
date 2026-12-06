@@ -253,7 +253,7 @@ nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hid
         <label class="check"><input type="checkbox" data-tp="1"><span>Say hi: name, age, and one app you can't live without (3 min)</span></label>
         <label class="check"><input type="checkbox" data-tp="2"><span>Pick a team name. Vote if you can't agree. Keep it kind. (3 min)</span></label>
         <label class="check"><input type="checkbox" data-tp="3"><span>Hand out the jobs (2 min)</span></label>
-        <label class="check"><input type="checkbox" data-tp="4"><span>Choose a project (5 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="4"><span>Choose your capstone project from the list (5 min)</span></label>
         <label class="check"><input type="checkbox" data-tp="5"><span>Build version 1: a weather greeter for everyone on your team (12 min)</span></label>
       </div>
     </div>
@@ -269,8 +269,11 @@ nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hid
       <option value="Presenter">Presenter: shows our work at Show &amp; share</option>
     </select>
     <p class="small">Jobs rotate every Sunday: everyone moves one job down the list.</p>
-    <p><b>Our project</b></p>
-    <div class="opts" data-q="project" data-opts='["Weather Buddy: greets you with the weather in your city","Pokémon card maker: name, height and weight of any Pokémon","Joke of the day: a greeter that tells each person a joke","Family weather map: the weather where everyone’s family lives","Our own idea"]'></div>
+    <p><b>Our capstone project</b></p>
+    <p class="small" style="margin-top:-8px">Your team keeps this project until Demo Day in session 15. Pick one area, then one idea in it.</p>
+    <div class="opts" data-q="project" data-opts='["Games: Weather Quest (real weather changes the level) or a Pokémon battle game","Health: water and sleep tracker, or an air quality checker (safe to play outside?)","Environment: wildfire smoke alert, or a recycling helper (which bin?)","Agriculture: frost alert for farms and gardens, or a planting planner for Alberta","Education: quiz and flashcard maker, or a homework planner","Money: allowance budget tracker, or a lemonade stand price helper","Community: volunteer and events finder, or an app for a problem in your neighbourhood","Our own idea"]'></div>
+    <label for="pdetail">Which idea, in your own words?</label>
+    <input id="pdetail" type="text" maxlength="120" autocomplete="off" placeholder="e.g. A frost alert for my grandma's garden">
     <div class="card">
       <b>How teams work</b>
       <p style="margin:6px 0"><b>Sunday stand-up:</b> start team time with three quick questions, one person at a time. What did I do? What will I do? Am I stuck?</p>
@@ -447,15 +450,16 @@ $$("[data-ch],[data-tp]").forEach(cb=>{ const k=(cb.dataset.ch?"ch":"tp")+(cb.da
 
 /* team card */
 const team = store.get("team")||{};
-$("#tname").value = team.name||""; $("#job").value = team.job||"";
+$("#tname").value = team.name||""; $("#job").value = team.job||""; $("#pdetail").value = team.detail||"";
 if (team.project!==undefined){ picks.project=team.project; const b=document.querySelectorAll('.opts[data-q="project"] .opt')[team.project]; if(b) b.classList.add("picked"); }
 $("#teamBtn").onclick = ()=>{
   const t=$("#tname").value.trim(), j=$("#job").value, p=picks.project, s=$("#teamCard"); s.hidden=false;
-  if (!t||!j||p===undefined){ s.className="say bad"; s.textContent="Fill in your team name, your job and your project first."; return; }
-  store.set("team",{name:t,job:j,project:p});
+  if (!t||!j||p===undefined){ s.className="say bad"; s.textContent="Fill in your team name, your job and your capstone area first."; return; }
+  const d=$("#pdetail").value.trim();
+  store.set("team",{name:t,job:j,project:p,detail:d});
   const proj = JSON.parse(document.querySelector('.opts[data-q="project"]').dataset.opts)[p].split(":")[0];
   s.className="say good";
-  s.innerHTML = `<b>${esc(t)}</b> · ${esc(me.team||"")}<br>Project: ${esc(proj)}<br>${esc(me.name)}'s job: ${esc(j)}<br><span class="small">Captain: type your team name, project and jobs in the Zoom chat before you come back.</span>`;
+  s.innerHTML = `<b>${esc(t)}</b> · ${esc(me.team||"")}<br>Capstone: ${esc(proj)}${d?` · ${esc(d)}`:""}<br>${esc(me.name)}'s job: ${esc(j)}<br><span class="small">Captain: type your team name, project and jobs in the Zoom chat before you come back.</span>`;
 };
 
 /* Python (Pyodide) with a small stand-in for requests; input() pops up a box */
