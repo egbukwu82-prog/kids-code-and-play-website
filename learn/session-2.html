@@ -103,13 +103,10 @@ nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hid
   <section class="step" data-title="Join">
     <span class="tag">Kids Code and Play · Session 2</span>
     <h1>The Waiter, part 2 + Variables</h1>
-    <p class="lead">Today we finish sending our waiter to the kitchen, solve last week's missions, learn how apps remember things, and meet your team.</p>
+    <p class="lead">Today we finish sending our waiter to the kitchen, solve last week's missions, learn how apps remember things, and meet your team. We all start together in the main room.</p>
     <div class="card">
       <label for="nm">Your first name</label>
       <input id="nm" type="text" maxlength="30" autocomplete="off" placeholder="First name only">
-      <label for="tm">Your team room</label>
-      <select id="tm"><option value="">Pick your room</option><option>Room 1</option><option>Room 2</option><option>Room 3</option><option>Room 4</option><option>Little Coders</option><option>Not sure yet</option></select>
-      <p class="small">Not sure? Prince will show the team list on screen. You can change this later.</p>
       <div class="row" style="margin-top:18px"><button class="btn" id="join">Let's go</button></div>
       <p class="small" style="margin-top:12px">Your name stays on this device. Nothing is sent anywhere.</p>
     </div>
@@ -246,7 +243,9 @@ nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hid
   <section class="step" data-title="Team">
     <span class="tag">Meet your team</span>
     <h2>Set up your team</h2>
-    <p>You're in <span class="room" id="myRoom">your room</span>. This team stays together all cohort and builds toward <b>Demo Day</b> in session 15.</p>
+    <p>Prince will show the team list on screen and move you into your breakout room. This team stays together all cohort and builds toward <b>Demo Day</b> in session 15.</p>
+    <label for="tm">My team room</label>
+    <select id="tm"><option value="">Pick your room from the team list</option><option>Room 1</option><option>Room 2</option><option>Room 3</option><option>Room 4</option><option>Little Coders</option></select>
     <div class="card">
       <b>Your 25-minute plan</b>
       <div class="checks">
@@ -350,7 +349,6 @@ function go(i){
   $$("#trail button").forEach((b,k)=>{b.classList.toggle("on",k===cur);b.classList.toggle("done",k<cur)});
   $("#prev").disabled = cur===0; $("#next").textContent = cur===steps.length-1 ? "Done" : "Next";
   if (cur>=3) bootPython();
-  if (cur===8) $("#myRoom").textContent = me.team && me.team!=="Not sure yet" ? me.team : "your room";
   store.set("step",cur); window.scrollTo({top:0});
 }
 $("#trail").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(+b.dataset.i)});
@@ -359,11 +357,12 @@ $("#next").onclick = ()=>go(cur+1);
 document.addEventListener("keydown",e=>{ if(e.target.matches("input,textarea,select")) return; if(e.key==="ArrowRight") go(cur+1); if(e.key==="ArrowLeft") go(cur-1); });
 
 /* join */
-function showWho(){ $("#who").textContent = me.name ? `${me.name} · ${me.team}` : "Not signed in yet"; }
+function showWho(){ $("#who").textContent = me.name ? (me.team ? `${me.name} · ${me.team}` : me.name) : "Not signed in yet"; }
+$("#tm").addEventListener("change",()=>{ me.team=$("#tm").value; store.set("me",me); showWho(); });
 $("#join").onclick = ()=>{
-  const n = $("#nm").value.trim().split(/\s+/)[0] || "", t = $("#tm").value;
+  const n = $("#nm").value.trim().split(/\s+/)[0] || "";
   if (!n){ $("#nm").focus(); return; }
-  me = {name:n.slice(0,30), team:t||"Not sure yet"}; store.set("me",me); showWho();
+  me = {name:n.slice(0,30), team:me.team||""}; store.set("me",me); showWho();
   if (!store.get("code2")) code2.value = starter2(me.name);
   if (!$("#inName").value){ $("#inName").value = me.name; fillBoxes(); }
   go(1);
@@ -454,7 +453,7 @@ $("#tname").value = team.name||""; $("#job").value = team.job||""; $("#pdetail")
 if (team.project!==undefined){ picks.project=team.project; const b=document.querySelectorAll('.opts[data-q="project"] .opt')[team.project]; if(b) b.classList.add("picked"); }
 $("#teamBtn").onclick = ()=>{
   const t=$("#tname").value.trim(), j=$("#job").value, p=picks.project, s=$("#teamCard"); s.hidden=false;
-  if (!t||!j||p===undefined){ s.className="say bad"; s.textContent="Fill in your team name, your job and your capstone area first."; return; }
+  if (!me.team||!t||!j||p===undefined){ s.className="say bad"; s.textContent="Pick your room, then fill in your team name, your job and your capstone area."; return; }
   const d=$("#pdetail").value.trim();
   store.set("team",{name:t,job:j,project:p,detail:d});
   const proj = JSON.parse(document.querySelector('.opts[data-q="project"]').dataset.opts)[p].split(":")[0];
