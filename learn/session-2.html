@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 2: The Waiter, part 2 + Variables | Kids Code and Play</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;800&family=Silkscreen&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful, brave, kid-first; one question per screen, no lecturing.
+IDEA: same pixel trail up the Rockies as Session 1; today's climb is longer: finish the Waiter, solve the homework, fill labelled boxes, meet your team.
+COLOUR and TYPE: Prairie Pixel: navy night, cream, chinook gold, pine accent; Fredoka / Nunito Sans / Silkscreen / JetBrains Mono.
+LAYOUT: one calm column (max 760px), big tap targets, sticky trail on top.
+*/
+:root{--night:#0f1a3a;--night2:#18254d;--cream:#f6efdc;--gold:#f2b33d;--pine:#3fae7a;--rose:#ff7b6b;--ink:#0f1a3a;--muted:#b9c1da;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(28px,4.6vw,38px)}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;color:var(--gold)}
+.tag{font-family:Silkscreen,monospace;font-size:14px;color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:var(--night)}
+.sky{position:relative;height:118px;overflow:hidden;background:linear-gradient(#0b1430,#18254d)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.trail{display:flex;gap:6px;padding:8px max(4vw,14px);background:var(--night2);border-bottom:2px solid #24356a}
+.trail button{flex:1;height:12px;border:0;border-radius:2px;background:#2b3d75;cursor:pointer;padding:0}
+.trail button.done{background:var(--gold)}.trail button.on{background:var(--cream)}
+main{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 120px}
+.step{display:none}.step.on{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.packet{animation:none!important}.box .inside.pop{animation:none!important}}
+p.lead{font-size:19px;color:var(--cream)}
+.card{background:var(--night2);border:2px solid #2b3d75;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:10px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream)}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream);font:600 17px "Nunito Sans",sans-serif;cursor:pointer}
+.opt b{font-family:Silkscreen,monospace;font-weight:400;color:var(--gold);flex:none;width:26px}
+.opt .mono{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:15px}
+.opt.picked{border-color:var(--gold);background:#2a2b3f}
+.opt.right{border-color:var(--pine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--gold);color:var(--ink);font:700 17px Fredoka,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid #3a4f8f}
+.btn.small{min-height:40px;padding:4px 14px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.say{margin-top:12px;padding:12px 14px;border-radius:10px;background:#0b1430;border-left:4px solid var(--gold)}
+.say.good{border-color:var(--pine)}.say.bad{border-color:var(--rose)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center;margin:18px 0}
+.node{background:#0b1430;border:2px solid #3a4f8f;border-radius:12px;padding:14px 8px;text-align:center;font-weight:800}
+.node small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.lane{grid-column:1/-1;height:10px;position:relative;background:#24356a;border-radius:6px;overflow:hidden}
+.packet{position:absolute;top:0;width:22%;height:100%;background:var(--gold);animation:go 3.2s ease-in-out infinite alternate}
+@keyframes go{from{left:0}to{left:78%}}
+.code{font:15px/1.6 "JetBrains Mono",monospace;background:#070d22;color:#e8ecff;border:2px solid #3a4f8f;border-radius:12px;padding:14px;width:100%;min-height:230px;tab-size:4;white-space:pre}
+.code.short{min-height:150px}
+.out{font:15px/1.6 "JetBrains Mono",monospace;background:#070d22;border-radius:12px;padding:14px;min-height:56px;white-space:pre-wrap;margin-top:10px;border:2px dashed #2b3d75}
+.out.err{color:#ffb3a8}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:8px 6px;border-bottom:1px solid #2b3d75;text-align:left}
+td.n{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.small{font-size:14px;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:10px 0}
+.nums button{min-height:52px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.nums button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.box .label{display:inline-block;font-family:Silkscreen,monospace;font-size:14px;background:#a85a14;color:var(--cream);padding:4px 10px;border-radius:6px 6px 0 0}
+.box .inside{background:var(--cream);color:var(--ink);font:600 19px "JetBrains Mono",monospace;padding:16px 12px;border-radius:0 10px 10px 10px;min-height:60px;overflow-wrap:anywhere;box-shadow:4px 4px 0 #a85a14}
+.box .inside.pop{animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.9);background:var(--gold)}100%{transform:none}}
+.checks{display:grid;gap:8px;margin:10px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;cursor:pointer;font-weight:600}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--pine);flex:none}
+.room{font:700 28px Fredoka,sans-serif;color:var(--gold)}
+.stars{display:flex;gap:8px}.stars button{width:52px;height:52px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--gold);font-size:26px;cursor:pointer}
+.stars button.on{background:var(--gold);color:var(--ink)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(15,26,58,.96);border-top:2px solid #24356a;padding:12px max(4vw,14px);display:flex;justify-content:space-between;gap:10px;z-index:5}
+nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.flow,.boxes{grid-template-columns:minmax(0,1fr)}.sky{height:84px}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sky" aria-hidden="true">
+    <svg viewBox="0 0 800 120" preserveAspectRatio="none">
+      <g fill="#f6efdc" opacity=".8"><rect x="60" y="18" width="3" height="3"/><rect x="190" y="34" width="2" height="2"/><rect x="330" y="12" width="3" height="3"/><rect x="470" y="28" width="2" height="2"/><rect x="610" y="14" width="3" height="3"/><rect x="730" y="38" width="2" height="2"/></g>
+      <rect x="690" y="16" width="18" height="18" fill="#f2b33d"/>
+      <path fill="#24356a" d="M0 120V84h40v-8h20v-12h20v-10h20v10h20v14h30v-20h20v-14h20v-12h20v12h20v18h30v16h30v-26h20v-16h20v-14h20v14h20v20h40v-12h30v-18h20v-10h20v10h20v22h30v-8h40v18h50v-14h40v-8h30V120z"/>
+      <path fill="#3a4f8f" d="M0 120v-16h60v-10h40v-8h40v10h60v-6h40v-12h40v12h60v10h60v-14h40v-8h40v10h50v12h60v-8h40v10h70v-6h60v26z"/>
+      <path fill="#f6efdc" d="M120 54h20v10h-20zM300 42h20v12h-20zM530 50h20v10h-20z" opacity=".85"/>
+    </svg>
+  </div>
+  <div class="trail" id="trail" aria-label="Lesson steps"></div>
+</header>
+
+<main>
+  <!-- 0 JOIN -->
+  <section class="step" data-title="Join">
+    <span class="tag">Kids Code and Play · Session 2</span>
+    <h1>The Waiter, part 2 + Variables</h1>
+    <p class="lead">Today we finish sending our waiter to the kitchen, solve last week's missions, learn how apps remember things, and meet your team.</p>
+    <div class="card">
+      <label for="nm">Your first name</label>
+      <input id="nm" type="text" maxlength="30" autocomplete="off" placeholder="First name only">
+      <label for="tm">Your team room</label>
+      <select id="tm"><option value="">Pick your room</option><option>Room 1</option><option>Room 2</option><option>Room 3</option><option>Room 4</option><option>Little Coders</option><option>Not sure yet</option></select>
+      <p class="small">Not sure? Prince will show the team list on screen. You can change this later.</p>
+      <div class="row" style="margin-top:18px"><button class="btn" id="join">Let's go</button></div>
+      <p class="small" style="margin-top:12px">Your name stays on this device. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- 1 CONUNDRUM -->
+  <section class="step" data-title="Conundrum">
+    <span class="tag">Conundrum</span>
+    <h2>Brain teaser time</h2>
+    <p>Watch today's conundrum on Zoom. Then decide who or what you think is right, and why.</p>
+    <label for="con">My answer</label>
+    <input id="con" type="text" maxlength="120" placeholder="I pick...">
+    <label for="why1">Why? (one sentence)</label>
+    <textarea id="why1" maxlength="400" placeholder="I think... because..."></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" data-send="conundrum" data-why="why1">Lock in my answer</button></div>
+    <div class="say" hidden data-said="conundrum">Locked in. There's no wrong first answer. Type it in the Zoom chat and get ready to defend it!</div>
+  </section>
+
+  <!-- 2 RECAP -->
+  <section class="step" data-title="Recap">
+    <span class="tag">Last week, in one question</span>
+    <h2>Which order does the waiter accept?</h2>
+    <p>Remember the restaurant game? The waiter only took orders written a certain way.</p>
+    <div class="opts" data-q="recap" data-answer="1" data-opts='["uhh how&apos;s the weather","CITY: Calgary / WANT: temperature","where grandma lives??","PLEASE BRING ME FOOD"]'></div>
+    <div class="row"><button class="btn" data-send="recap">Check</button></div>
+    <div class="say" hidden data-said="recap"></div>
+  </section>
+
+  <!-- 3 API -->
+  <section class="step" data-title="API">
+    <span class="tag">The tool shows up</span>
+    <h2>In code, the waiter is called an <span style="color:var(--gold)">API</span></h2>
+    <p>An API is a waiter between two programs. Your app sends a <b>request</b> (the order). The API carries it to the server (the kitchen). The answer comes back as a <b>response</b>. The rules for how to order are the <b>docs</b>, like the menu.</p>
+    <div class="flow" aria-label="Request goes from app to API to server, response comes back">
+      <div class="node">App<small>you, ordering</small></div>
+      <div class="node">API<small>the waiter</small></div>
+      <div class="node">Server<small>the kitchen</small></div>
+      <div class="lane"><div class="packet"></div></div>
+    </div>
+    <p><b>The twist from last week:</b> your weather app knows how cold it is in Calgary. Does your phone have a thermometer inside it?</p>
+    <div class="opts" data-q="twist" data-answer="1" data-opts='["Yes, a tiny thermometer in the phone","No. The app sends a waiter to a weather kitchen far away","It guesses","It looks out the window"]'></div>
+    <div class="row"><button class="btn" data-send="twist">Check</button></div>
+    <div class="say" hidden data-said="twist"></div>
+  </section>
+
+  <!-- 4 CODE -->
+  <section class="step" data-title="Waiter code">
+    <span class="tag">KCAP Python · real code</span>
+    <h2>Send a real waiter to a real kitchen</h2>
+    <p>This is real Python. The <code>order</code> is your request to the weather API. Press <b>Run</b>, then send the waiter to another city.</p>
+    <textarea class="code" id="code1" spellcheck="false" autocapitalize="off" aria-label="Python code: weather"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" data-run="1" disabled>Loading Python…</button><button class="btn ghost" data-reset="1">Reset code</button></div>
+    <div class="out" id="out1" aria-live="polite">Your answer will show up here.</div>
+    <div class="card">
+      <b>Remix: try another city</b>
+      <table><thead><tr><th>City</th><th style="text-align:right">latitude</th><th style="text-align:right">longitude</th><th></th></tr></thead><tbody id="cities"></tbody></table>
+      <p class="small">Tap "Use" to swap the city into your code. Where do your grandparents live? Search the city name plus "latitude longitude".</p>
+    </div>
+  </section>
+
+  <!-- 5 HOMEWORK -->
+  <section class="step" data-title="Homework">
+    <span class="tag">Homework walkthrough</span>
+    <h2>How many missions did you finish?</h2>
+    <div class="nums" id="nums"></div>
+    <div class="say" hidden id="numsay"></div>
+    <div class="card">
+      <b>Mission 4, Break it. Fix it.</b>
+      <p style="margin:6px 0">This order made the kitchen say no. Find the mistake and type the fixed word.</p>
+      <pre class="out" style="margin:8px 0">order = {"latitude": 51.05, "longitude": -114.07,
+         "current": "temprature_2m"}</pre>
+      <label for="fix">The fixed word</label>
+      <input id="fix" type="text" maxlength="40" autocomplete="off" placeholder="Type the word that should be there">
+      <div class="row" style="margin-top:10px"><button class="btn" id="fixBtn">Check my fix</button></div>
+      <div class="say" hidden id="fixsay"></div>
+    </div>
+    <div class="card">
+      <b>Answers for the other missions</b>
+      <table>
+        <tr><td>1</td><td>Just press Run. The number is Calgary right now.</td></tr>
+        <tr><td>2</td><td>Change 51.05 and -114.07 to another city's numbers.</td></tr>
+        <tr><td>3</td><td>Ask for <code>temperature_2m,wind_speed_10m</code>, then add <code>print(answer["current"]["wind_speed_10m"])</code></td></tr>
+        <tr><td>5</td><td>Add <code>print(answer["delivery"])</code> for the punchline.</td></tr>
+        <tr><td>6</td><td>Swap <code>pikachu</code> in the URL, then add <code>print(answer["height"])</code></td></tr>
+      </table>
+      <div class="row" style="margin-top:12px"><a class="btn ghost" href="/practice/session-1.html" target="_blank" rel="noopener">Open the practice missions</a></div>
+    </div>
+  </section>
+
+  <!-- 6 BOXES -->
+  <section class="step" data-title="Boxes">
+    <span class="tag">Python bit of the week · variables</span>
+    <h2>How does the app remember what the waiter brought back?</h2>
+    <p>It puts it in a <b>labelled box</b>, like a coffee cup with your name on it. Every box has a label. What's inside can change.</p>
+    <div class="boxes">
+      <div class="box"><span class="label">name</span><div class="inside" id="bxName">"?"</div></div>
+      <div class="box"><span class="label">score</span><div class="inside" id="bxScore">0</div></div>
+      <div class="box"><span class="label">city</span><div class="inside" id="bxCity">"?"</div></div>
+    </div>
+    <div class="card">
+      <label for="inName">Put your name in the <code>name</code> box</label>
+      <input id="inName" type="text" maxlength="20" autocomplete="off">
+      <label for="inCity">Put a city you love in the <code>city</code> box</label>
+      <input id="inCity" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Calgary">
+      <div class="row" style="margin-top:12px"><button class="btn" id="win">You won a game! Add 1 to score</button><button class="btn ghost" id="zero">Start score over</button></div>
+      <div class="say" id="boxsay">Watch the boxes as you type. The label stays the same. Only what's inside changes.</div>
+    </div>
+    <p><b>Quick check:</b> in Python, what does <code>score = 5</code> mean?</p>
+    <div class="opts" data-q="boxes" data-answer="2" data-opts='["score is the same as 5, forever","Python adds score and 5","Put 5 in the box labelled score","Print the word score five times"]'></div>
+    <div class="row"><button class="btn" data-send="boxes">Check</button></div>
+    <div class="say" hidden data-said="boxes"></div>
+  </section>
+
+  <!-- 7 GREETER -->
+  <section class="step" data-title="Greeter">
+    <span class="tag">Python bit · take it home</span>
+    <h2>Catch the waiter's answer in a box</h2>
+    <p>Your weather greeter. The boxes are <code>name</code>, <code>city</code> and <code>temperature</code>. Put your own name in, press <b>Run</b>, then try the challenges.</p>
+    <textarea class="code" id="code2" spellcheck="false" autocapitalize="off" aria-label="Python code: weather greeter"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" data-run="2" disabled>Loading Python…</button><button class="btn ghost" data-reset="2">Reset code</button></div>
+    <div class="out" id="out2" aria-live="polite">Your greeting will show up here.</div>
+    <div class="card">
+      <b>Challenges</b>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-ch="1"><span>Change the name box to a friend's name and run it again.</span></label>
+        <label class="check"><input type="checkbox" data-ch="2"><span>Send the waiter to another city. Change <code>city</code> <i>and</i> the two numbers in <code>order</code>.</span></label>
+        <label class="check"><input type="checkbox" data-ch="3"><span>Break it on purpose: delete one <code>"</code>, run, read the message, fix it.</span></label>
+        <label class="check"><input type="checkbox" data-ch="4"><span>Bonus: change line 3 to <code>name = input("What's your name? ")</code> so the program asks.</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 TEAM -->
+  <section class="step" data-title="Team">
+    <span class="tag">Meet your team</span>
+    <h2>Set up your team</h2>
+    <p>You're in <span class="room" id="myRoom">your room</span>. This team stays together all cohort and builds toward <b>Demo Day</b> in session 15.</p>
+    <div class="card">
+      <b>Your 25-minute plan</b>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-tp="1"><span>Say hi: name, age, and one app you can't live without (3 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="2"><span>Pick a team name. Vote if you can't agree. Keep it kind. (3 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="3"><span>Hand out the jobs (2 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="4"><span>Choose a project (5 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="5"><span>Build version 1: a weather greeter for everyone on your team (12 min)</span></label>
+      </div>
+    </div>
+    <label for="tname">Our team name</label>
+    <input id="tname" type="text" maxlength="40" autocomplete="off" placeholder="e.g. The Chinook Coders">
+    <label for="job">My job this week</label>
+    <select id="job">
+      <option value="">Pick your job</option>
+      <option value="Captain">Captain: keeps time, makes sure everyone talks</option>
+      <option value="Driver">Driver: shares their screen and types</option>
+      <option value="Navigator">Navigator: tells the Driver what to type</option>
+      <option value="Tester">Tester: tries to break it, then helps fix it</option>
+      <option value="Presenter">Presenter: shows our work at Show &amp; share</option>
+    </select>
+    <p class="small">Jobs rotate every Sunday: everyone moves one job down the list.</p>
+    <p><b>Our project</b></p>
+    <div class="opts" data-q="project" data-opts='["Weather Buddy: greets you with the weather in your city","Pokémon card maker: name, height and weight of any Pokémon","Joke of the day: a greeter that tells each person a joke","Family weather map: the weather where everyone’s family lives","Our own idea"]'></div>
+    <div class="card">
+      <b>How teams work</b>
+      <p style="margin:6px 0"><b>Sunday stand-up:</b> start team time with three quick questions, one person at a time. What did I do? What will I do? Am I stuck?</p>
+      <p style="margin:6px 0"><b>Stay safe:</b> team talk happens in class. Don't share phone numbers or social media.</p>
+    </div>
+    <div class="row"><button class="btn" id="teamBtn">Make our team card</button></div>
+    <div class="say good" hidden id="teamCard"></div>
+  </section>
+
+  <!-- 9 WRAP -->
+  <section class="step" data-title="Wrap">
+    <span class="tag">Wrap up</span>
+    <h2>What will you remember?</h2>
+    <label for="exit">In your own words: what is a variable?</label>
+    <textarea id="exit" maxlength="400" placeholder="A variable is..."></textarea>
+    <label>How was today?</label>
+    <div class="stars" id="stars"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" data-send="exit" data-why="exit">I'm done</button></div>
+    <div class="say good" hidden data-said="exit">Thanks! Build it. Break it. Fix it. See you next Sunday for our first system design class: how YouTube works.</div>
+    <div class="card">
+      <b>At home this week</b>
+      <p style="margin:6px 0 12px">Finish the six Waiter missions if you haven't yet. Then make a weather greeter for everyone in your family: one name and one city each. Your greeter code is saved on the Greeter step of this page.</p>
+      <a class="btn" href="/practice/session-1.html">Open the practice missions</a>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button class="btn ghost" id="prev">Back</button>
+  <span class="who" id="who"></span>
+  <button class="btn" id="next">Next</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/pyodide@0.29.5/pyodide.js"></script>
+<script>
+{
+const CITIES = [["Calgary",51.05,-114.07],["Edmonton",53.55,-113.49],["Toronto",43.65,-79.38],["Vancouver",49.28,-123.12],["Lagos",6.52,3.38],["London",51.51,-0.13],["Tokyo",35.68,139.69],["Nairobi",-1.29,36.82],["Sydney",-33.87,151.21],["Reykjavik",64.15,-21.94]];
+const STARTER1 = `import requests
+
+url = "https://api.open-meteo.com/v1/forecast"
+order = {"latitude": 51.05, "longitude": -114.07,
+         "current": "temperature_2m"}
+
+answer = requests.get(url, params=order).json()
+print(answer["current"]["temperature_2m"])
+`;
+const starter2 = n => `import requests
+
+name = "${(n||"Zina").replace(/["\\]/g,"")}"
+city = "Calgary"
+
+url = "https://api.open-meteo.com/v1/forecast"
+order = {"latitude": 51.05, "longitude": -114.07,
+         "current": "temperature_2m"}
+answer = requests.get(url, params=order).json()
+
+# put the food in a box called temperature
+temperature = answer["current"]["temperature_2m"]
+print("Hi", name, "it's", temperature, "degrees in", city)
+`;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const steps = $$(".step");
+let cur = 0, me = {name:"", team:""}, picks = {}, stars = 0;
+const store = { get(k){try{return JSON.parse(localStorage.getItem("kcap2-"+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem("kcap2-"+k,JSON.stringify(v))}catch(e){}} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* trail + navigation */
+$("#trail").innerHTML = steps.map((s,i)=>`<button aria-label="Step ${i+1}: ${s.dataset.title}" data-i="${i}"></button>`).join("");
+function go(i){
+  if (i>0 && !me.name){ i=0; }
+  cur = Math.max(0, Math.min(steps.length-1, i));
+  steps.forEach((s,k)=>s.classList.toggle("on",k===cur));
+  $$("#trail button").forEach((b,k)=>{b.classList.toggle("on",k===cur);b.classList.toggle("done",k<cur)});
+  $("#prev").disabled = cur===0; $("#next").textContent = cur===steps.length-1 ? "Done" : "Next";
+  if (cur>=3) bootPython();
+  if (cur===8) $("#myRoom").textContent = me.team && me.team!=="Not sure yet" ? me.team : "your room";
+  store.set("step",cur); window.scrollTo({top:0});
+}
+$("#trail").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(+b.dataset.i)});
+$("#prev").onclick = ()=>go(cur-1);
+$("#next").onclick = ()=>go(cur+1);
+document.addEventListener("keydown",e=>{ if(e.target.matches("input,textarea,select")) return; if(e.key==="ArrowRight") go(cur+1); if(e.key==="ArrowLeft") go(cur-1); });
+
+/* join */
+function showWho(){ $("#who").textContent = me.name ? `${me.name} · ${me.team}` : "Not signed in yet"; }
+$("#join").onclick = ()=>{
+  const n = $("#nm").value.trim().split(/\s+/)[0] || "", t = $("#tm").value;
+  if (!n){ $("#nm").focus(); return; }
+  me = {name:n.slice(0,30), team:t||"Not sure yet"}; store.set("me",me); showWho();
+  if (!store.get("code2")) code2.value = starter2(me.name);
+  if (!$("#inName").value){ $("#inName").value = me.name; fillBoxes(); }
+  go(1);
+};
+
+/* multiple-choice blocks */
+$$(".opts").forEach(box=>{
+  const q = box.dataset.q, opts = JSON.parse(box.dataset.opts);
+  box.innerHTML = opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCDEF"[i]}</b><span${q==="recap"?' class="mono"':''}>${esc(o)}</span></button>`).join("");
+  box.addEventListener("click",e=>{
+    const b=e.target.closest(".opt"); if(!b) return;
+    box.querySelectorAll(".opt").forEach(x=>x.classList.remove("picked","right")); b.classList.add("picked");
+    picks[q] = +b.dataset.i;
+  });
+});
+const FEEDBACK = {
+  recap:["Yes! Same format every time: WHERE and WHAT. Those rules are the menu, or in code, the docs.","Not quite. The waiter needs to know exactly which city and what you want. Try again."],
+  twist:["Yes! No thermometer. The app sends a waiter (an API) to a weather kitchen and brings the answer back.","Not quite. Think about the restaurant: where does the answer really come from? Try again."],
+  boxes:["Yes! The = sign means \"gets\": score gets 5. The label stays, what's inside can change.","Not quite. In Python, = puts something into a labelled box. Try again."]
+};
+$$("[data-said]").forEach(s=>s.dataset.msg=s.textContent);
+$$("[data-send]").forEach(btn=>btn.addEventListener("click",()=>{
+  const q = btn.dataset.send, box = document.querySelector(`.opts[data-q="${q}"]`), say = document.querySelector(`[data-said="${q}"]`);
+  const why = btn.dataset.why ? $("#"+btn.dataset.why).value.trim() : "";
+  say.hidden=false;
+  if (box && picks[q]===undefined){ say.className="say bad"; say.textContent="Pick an answer first!"; return; }
+  if (q==="conundrum" && !$("#con").value.trim() && !why){ say.className="say bad"; say.textContent="Write your answer first!"; return; }
+  if (q==="exit" && !why && !stars){ say.className="say bad"; say.textContent="Write your answer or tap a star first!"; return; }
+  if (FEEDBACK[q]){
+    const right = picks[q]===+box.dataset.answer;
+    box.querySelectorAll(".opt")[+box.dataset.answer].classList.toggle("right", right);
+    say.className = "say "+(right?"good":"bad");
+    say.textContent = FEEDBACK[q][right?0:1];
+  } else { say.className = "say good"; say.textContent = say.dataset.msg; }
+}));
+
+/* homework: missions count + bug hunt */
+$("#nums").innerHTML = [0,1,2,3,4,5,6].map(n=>`<button data-n="${n}" aria-label="${n} missions">${n}</button>`).join("");
+$("#nums").addEventListener("click",e=>{
+  const b=e.target.closest("[data-n]"); if(!b) return; const n=+b.dataset.n;
+  $$("#nums button").forEach(x=>x.classList.toggle("on",x===b)); store.set("missions",n);
+  const s=$("#numsay"); s.hidden=false; s.className="say good";
+  s.textContent = n===6 ? "All six! Amazing. Type 6 in the Zoom chat and help a teammate today." : n===0 ? "No problem. We'll solve them together right now, and your team can help you this week." : `${n} done! Type ${n} in the Zoom chat. We'll walk through the rest together.`;
+});
+$("#fixBtn").onclick = ()=>{
+  const v=$("#fix").value.trim().replace(/^["']|["']$/g,""), s=$("#fixsay"); s.hidden=false;
+  if (v.toLowerCase()==="temperature_2m"){ s.className="say good"; s.textContent="You fixed it! One missing letter: temprature became temperature. The kitchen only understands words spelled exactly like its menu says."; }
+  else if (/temperature/i.test(v)){ s.className="say bad"; s.textContent="Very close! Keep the _2m at the end: the whole word is temperature_2m."; }
+  else { s.className="say bad"; s.textContent="Not yet. Say the word slowly: tem-per-a-ture. Which letter is missing?"; }
+};
+
+/* labelled boxes */
+function fillBoxes(){
+  const n=$("#inName").value.trim(), c=$("#inCity").value.trim();
+  $("#bxName").textContent = `"${n||"?"}"`; $("#bxCity").textContent = `"${c||"?"}"`;
+  store.set("boxes",{n,c,s:+$("#bxScore").textContent});
+}
+function bump(el){ el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+$("#inName").addEventListener("input",()=>{fillBoxes();bump($("#bxName"))});
+$("#inCity").addEventListener("input",()=>{fillBoxes();bump($("#bxCity"))});
+$("#win").onclick = ()=>{ const el=$("#bxScore"); el.textContent=+el.textContent+1; bump(el); fillBoxes();
+  $("#boxsay").textContent = `In Python that's: score = score + 1. The box is still called score, but now it holds ${el.textContent}.`; };
+$("#zero").onclick = ()=>{ const el=$("#bxScore"); el.textContent="0"; bump(el); fillBoxes(); $("#boxsay").textContent="score = 0. Same box, new thing inside."; };
+
+/* code editors */
+const code1=$("#code1"), code2=$("#code2"), editors={1:code1,2:code2};
+code1.value = store.get("code1") || STARTER1;
+code2.value = store.get("code2") || starter2(me.name);
+[[code1,"code1"],[code2,"code2"]].forEach(([el,k])=>{
+  el.addEventListener("input",()=>store.set(k,el.value));
+  el.addEventListener("keydown",e=>{ if(e.key==="Tab"){ e.preventDefault(); const s=el.selectionStart; el.setRangeText("    ",s,el.selectionEnd,"end"); } if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); document.querySelector(`[data-run="${el===code1?1:2}"]`).click(); } });
+});
+$$("[data-reset]").forEach(b=>b.onclick=()=>{ const k=b.dataset.reset; editors[k].value = k==="1"?STARTER1:starter2(me.name); store.set("code"+k, editors[k].value); });
+$("#cities").innerHTML = CITIES.map((c,i)=>`<tr><td>${c[0]}</td><td class="n">${c[1]}</td><td class="n">${c[2]}</td><td style="text-align:right"><button class="btn ghost small" data-c="${i}">Use</button></td></tr>`).join("");
+$("#cities").addEventListener("click",e=>{
+  const b=e.target.closest("[data-c]"); if(!b) return; const c=CITIES[+b.dataset.c];
+  code1.value = code1.value.replace(/"latitude":\s*-?[\d.]+/,`"latitude": ${c[1]}`).replace(/"longitude":\s*-?[\d.]+/,`"longitude": ${c[2]}`);
+  store.set("code1",code1.value);
+});
+
+/* challenges + team plan checkboxes */
+const ticks = store.get("ticks")||{};
+$$("[data-ch],[data-tp]").forEach(cb=>{ const k=(cb.dataset.ch?"ch":"tp")+(cb.dataset.ch||cb.dataset.tp); cb.checked=!!ticks[k]; cb.onchange=()=>{ticks[k]=cb.checked; store.set("ticks",ticks);}; });
+
+/* team card */
+const team = store.get("team")||{};
+$("#tname").value = team.name||""; $("#job").value = team.job||"";
+if (team.project!==undefined){ picks.project=team.project; const b=document.querySelectorAll('.opts[data-q="project"] .opt')[team.project]; if(b) b.classList.add("picked"); }
+$("#teamBtn").onclick = ()=>{
+  const t=$("#tname").value.trim(), j=$("#job").value, p=picks.project, s=$("#teamCard"); s.hidden=false;
+  if (!t||!j||p===undefined){ s.className="say bad"; s.textContent="Fill in your team name, your job and your project first."; return; }
+  store.set("team",{name:t,job:j,project:p});
+  const proj = JSON.parse(document.querySelector('.opts[data-q="project"]').dataset.opts)[p].split(":")[0];
+  s.className="say good";
+  s.innerHTML = `<b>${esc(t)}</b> · ${esc(me.team||"")}<br>Project: ${esc(proj)}<br>${esc(me.name)}'s job: ${esc(j)}<br><span class="small">Captain: type your team name, project and jobs in the Zoom chat before you come back.</span>`;
+};
+
+/* Python (Pyodide) with a small stand-in for requests; input() pops up a box */
+const REQUESTS_PY = `
+import json as _json
+from urllib.parse import urlencode as _urlencode
+from js import XMLHttpRequest as _XHR
+
+class RequestException(Exception): pass
+class ConnectionError(RequestException): pass
+
+class Response:
+    def __init__(self, url, status_code, text):
+        self.url, self.status_code, self.text = url, status_code, text
+        self.ok = 200 <= status_code < 400
+    def json(self):
+        try:
+            return _json.loads(self.text)
+        except ValueError:
+            raise ValueError("The kitchen did not send back JSON data")
+
+def get(url, params=None, headers=None, timeout=None):
+    full = url
+    if params:
+        full += ("&" if "?" in url else "?") + _urlencode(params)
+    xhr = _XHR.new()
+    xhr.open("GET", full, False)
+    for k, v in (headers or {}).items():
+        xhr.setRequestHeader(k, v)
+    try:
+        xhr.send()
+    except Exception:
+        raise ConnectionError(f"Could not reach {full}")
+    if xhr.status == 0:
+        raise ConnectionError(f"Could not reach {full}")
+    return Response(full, xhr.status, xhr.responseText)
+`;
+let py=null, booting=false;
+async function bootPython(){
+  if (py||booting) return; booting=true;
+  try{ py = await loadPyodide(); py.FS.writeFile("/home/pyodide/requests.py", REQUESTS_PY);
+    $$("[data-run]").forEach(b=>{b.disabled=false; b.textContent="▶ Run";}); }
+  catch(e){ $$("[data-run]").forEach(b=>b.textContent="Python didn't load"); $("#out1").textContent=$("#out2").textContent="Python couldn't load. Check your internet and refresh the page."; }
+}
+function friendly(msg){
+  const last = msg.trim().split("\n").pop();
+  const tips = [[/NameError: name '(\w+)'/,m=>`Python doesn't know the word "${m[1]}". Is there a box with that label? Check the spelling. Python cares about capital letters too!`],
+    [/SyntaxError/,()=>"Something's off with the punctuation. Look for a missing quote \", bracket ( ) { } or comma."],
+    [/IndentationError/,()=>"The spaces at the start of a line are mixed up. Line them up with the line above."],
+    [/KeyError: '(\w+)'/,m=>`The answer doesn't have a box called "${m[1]}". Try print(answer) to see what the kitchen sent back.`],
+    [/ConnectionError|JSONDecodeError|ValueError/,()=>"The kitchen didn't send back a proper answer. Check the URL and the latitude and longitude numbers."]];
+  for (const [re,f] of tips){ const m=last.match(re); if(m) return "Oops! "+f(m)+"\n\n("+last+")"; }
+  return "Oops! "+last;
+}
+$$("[data-run]").forEach(btn=>btn.onclick = ()=>{
+  if (!py) return; const k=btn.dataset.run, out=$("#out"+k);
+  out.className="out"; out.textContent="Running…"; btn.disabled=true;
+  setTimeout(()=>{
+    let buf=""; const g = py.globals.get("dict")();
+    py.setStdout({batched:s=>buf+=s+"\n"}); py.setStderr({batched:s=>buf+=s+"\n"});
+    py.setStdin({stdin:()=>window.prompt("Python is asking:") ?? ""});
+    try{ py.runPython("import sys\nsys.modules.pop('requests', None)"); py.runPython(editors[k].value, {globals:g}); out.textContent = buf || "(Your code ran, but didn't print anything.)"; }
+    catch(e){ out.className="out err"; out.textContent = (buf ? buf+"\n" : "") + friendly(String(e.message||e)); }
+    g.destroy(); btn.disabled=false;
+  }, 30);
+});
+
+/* stars */
+$("#stars").innerHTML = [1,2,3,4,5].map(n=>`<button aria-label="${n} star${n>1?"s":""}" data-s="${n}">★</button>`).join("");
+$("#stars").addEventListener("click",e=>{const b=e.target.closest("[data-s]"); if(!b) return; stars=+b.dataset.s; $$("#stars button").forEach((x,i)=>x.classList.toggle("on",i<stars));});
+
+/* restore */
+const saved = store.get("me"); if (saved && saved.name){ me=saved; $("#nm").value=me.name; $("#tm").value=me.team; if(!store.get("code2")) code2.value=starter2(me.name); }
+const bx = store.get("boxes"); if (bx){ $("#inName").value=bx.n||""; $("#inCity").value=bx.c||""; $("#bxScore").textContent=bx.s||0; fillBoxes(); }
+const mn = store.get("missions"); if (mn!==null && mn!==undefined){ const b=document.querySelector(`#nums [data-n="${mn}"]`); if(b) b.classList.add("on"); }
+showWho(); go(saved && saved.name ? (store.get("step")||0) : 0);
+}
+</script>
+</body>
+</html>
