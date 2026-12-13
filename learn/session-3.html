@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 3: How YouTube works | Kids Code and Play</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;800&family=Silkscreen&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful, brave, kid-first; one question per screen, no lecturing.
+IDEA: same pixel trail up the Rockies; today is system design: the one-second mystery, build YouTube from job cards, then design your own app.
+COLOUR and TYPE: Prairie Pixel: navy night, cream, chinook gold, pine accent; Fredoka / Nunito Sans / Silkscreen / JetBrains Mono.
+LAYOUT: one calm column (max 760px), big tap targets, sticky trail on top.
+*/
+:root{--night:#0f1a3a;--night2:#18254d;--cream:#f6efdc;--gold:#f2b33d;--pine:#3fae7a;--rose:#ff7b6b;--ink:#0f1a3a;--muted:#b9c1da;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:.2em 0 .4em}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(28px,4.6vw,38px)}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;color:var(--gold)}
+.tag{font-family:Silkscreen,monospace;font-size:14px;color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:var(--night)}
+.sky{position:relative;height:118px;overflow:hidden;background:linear-gradient(#0b1430,#18254d)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.trail{display:flex;gap:6px;padding:8px max(4vw,14px);background:var(--night2);border-bottom:2px solid #24356a}
+.trail button{flex:1;height:12px;border:0;border-radius:2px;background:#2b3d75;cursor:pointer;padding:0}
+.trail button.done{background:var(--gold)}.trail button.on{background:var(--cream)}
+main{max-width:760px;margin:0 auto;padding:28px max(4vw,16px) 120px}
+.step{display:none}.step.on{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.packet{animation:none!important}.box .inside.pop{animation:none!important}}
+p.lead{font-size:19px;color:var(--cream)}
+.card{background:var(--night2);border:2px solid #2b3d75;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:10px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream)}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream);font:600 17px "Nunito Sans",sans-serif;cursor:pointer}
+.opt b{font-family:Silkscreen,monospace;font-weight:400;color:var(--gold);flex:none;width:26px}
+.opt .mono{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:15px}
+.opt.picked{border-color:var(--gold);background:#2a2b3f}
+.opt.right{border-color:var(--pine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--gold);color:var(--ink);font:700 17px Fredoka,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid #3a4f8f}
+.btn.small{min-height:40px;padding:4px 14px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.say{margin-top:12px;padding:12px 14px;border-radius:10px;background:#0b1430;border-left:4px solid var(--gold)}
+.say.good{border-color:var(--pine)}.say.bad{border-color:var(--rose)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center;margin:18px 0}
+.node{background:#0b1430;border:2px solid #3a4f8f;border-radius:12px;padding:14px 8px;text-align:center;font-weight:800}
+.node small{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.lane{grid-column:1/-1;height:10px;position:relative;background:#24356a;border-radius:6px;overflow:hidden}
+.packet{position:absolute;top:0;width:22%;height:100%;background:var(--gold);animation:go 3.2s ease-in-out infinite alternate}
+@keyframes go{from{left:0}to{left:78%}}
+.code{font:15px/1.6 "JetBrains Mono",monospace;background:#070d22;color:#e8ecff;border:2px solid #3a4f8f;border-radius:12px;padding:14px;width:100%;min-height:230px;tab-size:4;white-space:pre}
+.code.short{min-height:150px}
+.out{font:15px/1.6 "JetBrains Mono",monospace;background:#070d22;border-radius:12px;padding:14px;min-height:56px;white-space:pre-wrap;margin-top:10px;border:2px dashed #2b3d75}
+.out.err{color:#ffb3a8}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:8px 6px;border-bottom:1px solid #2b3d75;text-align:left}
+td.n{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.small{font-size:14px;color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:10px 0}
+.nums button{min-height:52px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream);font:700 20px Fredoka,sans-serif;cursor:pointer}
+.nums button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.box .label{display:inline-block;font-family:Silkscreen,monospace;font-size:14px;background:#a85a14;color:var(--cream);padding:4px 10px;border-radius:6px 6px 0 0}
+.box .inside{background:var(--cream);color:var(--ink);font:600 19px "JetBrains Mono",monospace;padding:16px 12px;border-radius:0 10px 10px 10px;min-height:60px;overflow-wrap:anywhere;box-shadow:4px 4px 0 #a85a14}
+.box .inside.pop{animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.9);background:var(--gold)}100%{transform:none}}
+.checks{display:grid;gap:8px;margin:10px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;cursor:pointer;font-weight:600}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--pine);flex:none}
+.room{font:700 28px Fredoka,sans-serif;color:var(--gold)}
+.stars{display:flex;gap:8px}.stars button{width:52px;height:52px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--gold);font-size:26px;cursor:pointer}
+.stars button.on{background:var(--gold);color:var(--ink)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(15,26,58,.96);border-top:2px solid #24356a;padding:12px max(4vw,14px);display:flex;justify-content:space-between;gap:10px;z-index:5}
+nav.bottom .who{align-self:center;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.flow,.boxes{grid-template-columns:minmax(0,1fr)}.sky{height:84px}.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.jc{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px;border-radius:12px;border:2px solid #3a4f8f;background:#0b1430;color:var(--cream);font:600 15px "Nunito Sans",sans-serif;cursor:pointer;min-height:96px}
+.jc b{font:600 19px Fredoka,sans-serif;color:var(--cream)}.jc b i{font-style:normal;font-family:Silkscreen,monospace;font-size:15px;color:var(--gold);margin-right:6px}
+.jc.used{opacity:.35}
+.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border-radius:12px;border:2px dashed #3a4f8f;margin:8px 0}
+.seq span{font:600 15px Fredoka,sans-serif;background:var(--gold);color:var(--ink);padding:6px 10px;border-radius:8px}
+.seq span.ok{background:var(--pine);color:#fff}.seq span.no{background:var(--rose);color:var(--ink)}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:16px 0}
+.pipe div{background:#0b1430;border:2px solid #3a4f8f;border-radius:10px;padding:10px 6px;text-align:center;font-weight:800;font-size:14px}
+.pipe div small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.pipe div.hot{border-color:var(--gold)}
+.chunks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0}
+.chunks div{height:44px;border-radius:6px;background:#24356a}
+.chunks div.got{background:var(--gold)}.chunks div.blur{background:#8a7a55}
+@media(max-width:600px){.deck,.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sky" aria-hidden="true">
+    <svg viewBox="0 0 800 120" preserveAspectRatio="none">
+      <g fill="#f6efdc" opacity=".8"><rect x="60" y="18" width="3" height="3"/><rect x="190" y="34" width="2" height="2"/><rect x="330" y="12" width="3" height="3"/><rect x="470" y="28" width="2" height="2"/><rect x="610" y="14" width="3" height="3"/><rect x="730" y="38" width="2" height="2"/></g>
+      <rect x="690" y="16" width="18" height="18" fill="#f2b33d"/>
+      <path fill="#24356a" d="M0 120V84h40v-8h20v-12h20v-10h20v10h20v14h30v-20h20v-14h20v-12h20v12h20v18h30v16h30v-26h20v-16h20v-14h20v14h20v20h40v-12h30v-18h20v-10h20v10h20v22h30v-8h40v18h50v-14h40v-8h30V120z"/>
+      <path fill="#3a4f8f" d="M0 120v-16h60v-10h40v-8h40v10h60v-6h40v-12h40v12h60v10h60v-14h40v-8h40v10h50v12h60v-8h40v10h70v-6h60v26z"/>
+      <path fill="#f6efdc" d="M120 54h20v10h-20zM300 42h20v12h-20zM530 50h20v10h-20z" opacity=".85"/>
+    </svg>
+  </div>
+  <div class="trail" id="trail" aria-label="Lesson steps"></div>
+</header>
+
+
+<main>
+  <!-- 0 JOIN -->
+  <section class="step" data-title="Join">
+    <span class="tag">Kids Code and Play · Session 3 · System design</span>
+    <h1>How YouTube works</h1>
+    <p class="lead">You tap play. About one second later, the video starts. Today we find out what happens in that one second, then design our own apps like real engineers.</p>
+    <div class="card">
+      <label for="nm">Your first name</label>
+      <input id="nm" type="text" maxlength="30" autocomplete="off" placeholder="First name only">
+      <div class="row" style="margin-top:18px"><button class="btn" id="join">Let's go</button></div>
+      <p class="small" style="margin-top:12px">Your name stays on this device. Nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- 1 CONUNDRUM -->
+  <section class="step" data-title="Conundrum">
+    <span class="tag">Conundrum</span>
+    <h2>Brain teaser time</h2>
+    <p>Watch today's conundrum on Zoom. Then decide who or what you think is right, and why.</p>
+    <label for="con">My answer</label>
+    <input id="con" type="text" maxlength="120" placeholder="I pick...">
+    <label for="why1">Why? (one sentence)</label>
+    <textarea id="why1" maxlength="400" placeholder="I think... because..."></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" data-send="conundrum" data-why="why1">Lock in my answer</button></div>
+    <div class="say" hidden data-said="conundrum">Locked in. There's no wrong first answer. Type it in the Zoom chat and get ready to defend it!</div>
+  </section>
+
+  <!-- 2 MYSTERY -->
+  <section class="step" data-title="Mystery">
+    <span class="tag">The everyday problem</span>
+    <h2>You tap ▶. One second later, it plays.</h2>
+    <p>But the video wasn't made on your phone. <b>So where was it, and how did it get to you that fast?</b></p>
+    <label for="lastvid">What's the last video you watched? (title only, no links)</label>
+    <input id="lastvid" type="text" maxlength="80" autocomplete="off" placeholder="e.g. a Minecraft build">
+    <p style="margin-top:18px"><b>Vote:</b> when you tap play, where is the video?</p>
+    <div class="opts" data-q="vote" data-opts='["It was already hiding inside your phone","On one giant computer at YouTube in California","On lots of computers around the world, with one close to you","It beams down from a satellite in space"]'></div>
+    <div class="row"><button class="btn" data-send="vote">Lock in my vote</button></div>
+    <div class="say" hidden data-said="vote">Vote locked! Type your letter in the Zoom chat. We find out the answer later today.</div>
+  </section>
+
+  <!-- 3 TWIST -->
+  <section class="step" data-title="Twist">
+    <span class="tag">The twist</span>
+    <h2>Saturday, 7 PM. Everyone in Calgary taps play at the same time.</h2>
+    <p>If every video lives on <b>one</b> computer about 2,000 km away in California… what goes wrong?</p>
+    <label for="wrong">What goes wrong?</label>
+    <textarea id="wrong" maxlength="300" placeholder="I think..."></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" data-send="twist" data-why="wrong">Share my idea</button></div>
+    <div class="say" hidden data-said="twist">Great thinking. Type it in the Zoom chat. Now imagine ONE pizza shop for all of Canada. What would a smart pizza company do?</div>
+  </section>
+
+  <!-- 4 GAME -->
+  <section class="step" data-title="Game">
+    <span class="tag">Breakout game · build YouTube</span>
+    <h2>Put the six jobs in order</h2>
+    <p>From a creator filming a video to <b>you</b> watching it. Tap the cards in the order you think they happen.</p>
+    <div class="deck" id="deck"></div>
+    <p class="small">Your order:</p>
+    <div class="seq" id="seq" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="checkSeq">Check our order</button><button class="btn ghost" id="clearSeq">Start over</button></div>
+    <div class="say" hidden id="seqsay"></div>
+    <div class="card"><b>Bonus question:</b> which card makes the spinning circle go away?
+      <input id="bonus" type="text" maxlength="80" autocomplete="off" placeholder="I think the..." style="margin-top:10px">
+    </div>
+  </section>
+
+  <!-- 5 REVEAL -->
+  <section class="step" data-title="Reveal">
+    <span class="tag">The tool shows up</span>
+    <h2>Drawing the jobs and arrows first is called <span style="color:var(--gold)">system design</span></h2>
+    <p>Big apps aren't one program. They're a team of jobs passing things along, like your breakout team. Here's the real journey of one video:</p>
+    <div class="pipe">
+      <div>1 Camera<small>creator uploads</small></div>
+      <div>2 Chopper<small>tiny pieces</small></div>
+      <div>3 Warehouse<small>safe forever</small></div>
+      <div class="hot">4 Corner store<small>copies near you</small></div>
+      <div>5 Waiter<small>the API!</small></div>
+      <div>6 Screen<small>plays right away</small></div>
+    </div>
+    <p>Steps 1–3 happen <b>once</b>, when the video is uploaded. Steps 4–6 happen <b>every time anyone taps play</b>. And the Waiter is our API from Session 1. Same waiter, new restaurant.</p>
+    <p><b>Quick check:</b> which part do you think costs YouTube the most?</p>
+    <div class="opts" data-q="cost" data-answer="1" data-opts='["Uploading (steps 1–3)","Watching (steps 4–6)"]'></div>
+    <div class="row"><button class="btn" data-send="cost">Check</button></div>
+    <div class="say" hidden data-said="cost"></div>
+  </section>
+
+  <!-- 6 CHOPPER -->
+  <section class="step" data-title="Chopper">
+    <span class="tag">Clever trick 1 · the Chopper</span>
+    <h2>Why a video starts blurry, then gets sharp</h2>
+    <p>The video is cut into pieces a few seconds long. Your screen plays piece 1 while the rest are still coming. Every piece is saved <b>small</b> (blurry) and <b>big</b> (sharp).</p>
+    <div class="chunks" id="chunks" aria-hidden="true"></div>
+    <div class="row"><button class="btn" id="fastBtn">Fast Wi-Fi</button><button class="btn ghost" id="slowBtn">Slow Wi-Fi</button></div>
+    <div class="say" id="chunksay">Tap a Wi-Fi speed and watch the pieces arrive. Gold = sharp piece, brown = blurry piece.</div>
+  </section>
+
+  <!-- 7 CORNER STORE -->
+  <section class="step" data-title="Corner store">
+    <span class="tag">Clever trick 2 · the corner store</span>
+    <h2>Keep copies close to the people watching</h2>
+    <p>Popular videos are copied to buildings near big cities, sometimes right inside your internet company. So your video only travels across town, not 2,000 km. Engineers call this a <b>content delivery network</b>, or CDN.</p>
+    <p><b>Remember your vote?</b> The answer was <b>C</b>: lots of computers around the world, with one close to you.</p>
+    <p><b>Quick check:</b> one corner store breaks. What happens?</p>
+    <div class="opts" data-q="store" data-answer="2" data-opts='["All of YouTube stops","Only Calgary can watch videos","Your app asks another corner store"]'></div>
+    <div class="row"><button class="btn" data-send="store">Check</button></div>
+    <div class="say" hidden data-said="store"></div>
+  </section>
+
+  <!-- 8 CODE -->
+  <section class="step" data-title="Python bit">
+    <span class="tag">Python bit · using variables</span>
+    <h2>Why chopping wins: a buffering calculator</h2>
+    <p>Three labelled boxes, like last week. <b>/</b> means divide: size ÷ speed = seconds to wait. Guess the two numbers first, then press <b>Run</b>.</p>
+    <textarea class="code" id="code1" spellcheck="false" autocapitalize="off" aria-label="Python code: buffering calculator"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" data-run="1" disabled>Loading Python…</button><button class="btn ghost" data-reset="1">Reset code</button></div>
+    <div class="out" id="out1" aria-live="polite">Your answer will show up here.</div>
+    <div class="card">
+      <b>Remix: change one box, then Run again</b>
+      <div class="row" style="margin-top:10px"><button class="btn ghost small" data-mix="wifi_speed=1">Slow café Wi-Fi (1)</button><button class="btn ghost small" data-mix="wifi_speed=50">Super-fast internet (50)</button><button class="btn ghost small" data-mix="piece_mb=1">Small blurry piece (1)</button></div>
+      <p class="small" style="margin-top:10px">Challenge: add a line that works out how many pieces the video has, and print it.</p>
+    </div>
+  </section>
+
+  <!-- 9 TEAM -->
+  <section class="step" data-title="Team time">
+    <span class="tag">Team time · design like an engineer</span>
+    <h2>Draw your capstone app's system</h2>
+    <label for="tm">My team room</label>
+    <select id="tm"><option value="">Pick your room</option><option>Room 1</option><option>Room 2</option><option>Room 3</option><option>Room 4</option><option>Little Coders</option></select>
+    <div class="card">
+      <b>Your 25-minute plan</b>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-tp="1"><span>Stand-up: What did I do? What will I do? Am I stuck? (2 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="2"><span>List the 4–6 jobs inside your app. Give each one a card name. (5 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="3"><span>Draw the journey on paper: boxes and arrows, from the person using it to what they get back (12 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="4"><span>The 7 PM test: what breaks if 1,000 people use it at once? How would you fix it? (4 min)</span></label>
+        <label class="check"><input type="checkbox" data-tp="5"><span>Presenter gets ready to hold the drawing up to the camera (2 min)</span></label>
+      </div>
+    </div>
+    <label for="app">Our app, in one sentence</label>
+    <input id="app" type="text" maxlength="120" autocomplete="off" placeholder="e.g. A frost alert for gardens">
+    <label for="jobs">Our job cards (one per line)</label>
+    <textarea id="jobs" maxlength="400" placeholder="Phone&#10;Waiter (API)&#10;Weather kitchen&#10;Labelled boxes&#10;Screen"></textarea>
+    <label for="test">The 7 PM test: what breaks, and how do we fix it?</label>
+    <textarea id="test" maxlength="300" placeholder="If 1,000 people... we would..."></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" id="sysBtn">Make our system card</button></div>
+    <div class="say good" hidden id="sysCard"></div>
+  </section>
+
+  <!-- 10 WRAP -->
+  <section class="step" data-title="Wrap">
+    <span class="tag">Wrap up</span>
+    <h2>What will you remember?</h2>
+    <label for="exit">In your own words: what is system design?</label>
+    <textarea id="exit" maxlength="400" placeholder="System design is..."></textarea>
+    <label>How was today?</label>
+    <div class="stars" id="stars"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" data-send="exit" data-why="exit">I'm done</button></div>
+    <div class="say good" hidden data-said="exit">Thanks! Build it. Break it. Fix it. Next Sunday: the cookies came out flat. What went wrong in the recipe?</div>
+    <div class="card">
+      <b>At home this week</b>
+      <p style="margin:6px 0 12px">Next time a video starts blurry, explain the Chopper or the Corner store to someone at home. Then try the buffering calculator with your own Wi-Fi speed. Your code is saved on the Python bit step of this page.</p>
+      <a class="btn" href="/practice/session-1.html">Open the practice missions</a>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button class="btn ghost" id="prev">Back</button>
+  <span class="who" id="who"></span>
+  <button class="btn" id="next">Next</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/pyodide@0.29.5/pyodide.js"></script>
+<script>
+{
+const STARTER1 = `# sizes in megabytes (MB)
+video_mb = 300
+piece_mb = 3
+
+# how many MB your Wi-Fi brings each second
+wifi_speed = 5
+
+whole_wait = video_mb / wifi_speed
+piece_wait = piece_mb / wifi_speed
+
+print("Wait for the whole video:", whole_wait, "seconds")
+print("Wait for the first piece:", piece_wait, "seconds")
+`;
+const CARDS = [["A","Waiter","Carries your order, “video please!”, and brings it back"],["B","Screen","Starts playing the first pieces while the rest are coming"],["C","Chopper","Cuts the video into tiny pieces, in blurry and sharp sizes"],["D","Camera","A creator films a video and uploads it"],["E","Corner store","Keeps copies of popular videos close to your city"],["F","Big warehouse","Keeps the video safe forever, with backup copies"]];
+const ANSWER = "DCFEAB";
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const steps = $$(".step");
+let cur = 0, me = {name:"", team:""}, picks = {}, stars = 0, seq = [];
+const store = { get(k){try{return JSON.parse(localStorage.getItem("kcap3-"+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem("kcap3-"+k,JSON.stringify(v))}catch(e){}} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* trail + navigation */
+$("#trail").innerHTML = steps.map((s,i)=>`<button aria-label="Step ${i+1}: ${s.dataset.title}" data-i="${i}"></button>`).join("");
+function go(i){
+  if (i>0 && !me.name){ i=0; }
+  cur = Math.max(0, Math.min(steps.length-1, i));
+  steps.forEach((s,k)=>s.classList.toggle("on",k===cur));
+  $$("#trail button").forEach((b,k)=>{b.classList.toggle("on",k===cur);b.classList.toggle("done",k<cur)});
+  $("#prev").disabled = cur===0; $("#next").textContent = cur===steps.length-1 ? "Done" : "Next";
+  if (cur>=5) bootPython();
+  store.set("step",cur); window.scrollTo({top:0});
+}
+$("#trail").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(+b.dataset.i)});
+$("#prev").onclick = ()=>go(cur-1);
+$("#next").onclick = ()=>go(cur+1);
+document.addEventListener("keydown",e=>{ if(e.target.matches("input,textarea,select")) return; if(e.key==="ArrowRight") go(cur+1); if(e.key==="ArrowLeft") go(cur-1); });
+
+/* join */
+function showWho(){ $("#who").textContent = me.name ? (me.team ? `${me.name} · ${me.team}` : me.name) : "Not signed in yet"; }
+$("#tm").addEventListener("change",()=>{ me.team=$("#tm").value; store.set("me",me); showWho(); });
+$("#join").onclick = ()=>{
+  const n = $("#nm").value.trim().split(/\s+/)[0] || "";
+  if (!n){ $("#nm").focus(); return; }
+  me = {name:n.slice(0,30), team:me.team||""}; store.set("me",me); showWho(); go(1);
+};
+
+/* multiple-choice blocks */
+$$(".opts").forEach(box=>{
+  const q = box.dataset.q, opts = JSON.parse(box.dataset.opts);
+  box.innerHTML = opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${"ABCDEF"[i]}</b><span>${esc(o)}</span></button>`).join("");
+  box.addEventListener("click",e=>{
+    const b=e.target.closest(".opt"); if(!b) return;
+    box.querySelectorAll(".opt").forEach(x=>x.classList.remove("picked","right")); b.classList.add("picked");
+    picks[q] = +b.dataset.i; store.set("picks",picks);
+  });
+});
+const FEEDBACK = {
+  cost:["Yes! Uploading happens once. Watching happens millions of times, so that's where YouTube spends the most.","Not quite. Think about it: how many times is a video uploaded, and how many times is it watched?"],
+  store:["Yes! No single corner store can stop YouTube. Engineers always plan for something breaking.","Not quite. There are lots of corner stores. What could your app do if one is closed?"]
+};
+$$("[data-said]").forEach(s=>s.dataset.msg=s.textContent);
+$$("[data-send]").forEach(btn=>btn.addEventListener("click",()=>{
+  const q = btn.dataset.send, box = document.querySelector(`.opts[data-q="${q}"]`), say = document.querySelector(`[data-said="${q}"]`);
+  const why = btn.dataset.why ? $("#"+btn.dataset.why).value.trim() : "";
+  say.hidden=false;
+  if (box && picks[q]===undefined){ say.className="say bad"; say.textContent="Pick an answer first!"; return; }
+  if (q==="conundrum" && !$("#con").value.trim() && !why){ say.className="say bad"; say.textContent="Write your answer first!"; return; }
+  if (q==="twist" && !why){ say.className="say bad"; say.textContent="Write your idea first!"; return; }
+  if (q==="exit" && !why && !stars){ say.className="say bad"; say.textContent="Write your answer or tap a star first!"; return; }
+  if (FEEDBACK[q]){
+    const right = picks[q]===+box.dataset.answer;
+    box.querySelectorAll(".opt")[+box.dataset.answer].classList.toggle("right", right);
+    say.className = "say "+(right?"good":"bad");
+    say.textContent = FEEDBACK[q][right?0:1];
+  } else { say.className = "say good"; say.textContent = say.dataset.msg; }
+}));
+
+/* game: order the job cards */
+$("#deck").innerHTML = CARDS.map(c=>`<button class="jc" data-l="${c[0]}"><b><i>${c[0]}</i>${c[1]}</b><span>${c[2]}</span></button>`).join("");
+function drawSeq(marks){
+  $("#seq").innerHTML = seq.length ? seq.map((l,i)=>`<span class="${marks?(l===ANSWER[i]?"ok":"no"):""}">${i+1}. ${l} ${esc(CARDS.find(c=>c[0]===l)[1])}</span>`).join("") : '<span style="background:transparent;color:var(--muted)">Tap a card to start</span>';
+  $$("#deck .jc").forEach(b=>b.classList.toggle("used",seq.includes(b.dataset.l)));
+  store.set("seq",seq);
+}
+$("#deck").addEventListener("click",e=>{ const b=e.target.closest(".jc"); if(!b||seq.includes(b.dataset.l)) return; seq.push(b.dataset.l); drawSeq(false); $("#seqsay").hidden=true; });
+$("#clearSeq").onclick = ()=>{ seq=[]; drawSeq(false); $("#seqsay").hidden=true; };
+$("#checkSeq").onclick = ()=>{
+  const s=$("#seqsay"); s.hidden=false;
+  if (seq.length<6){ s.className="say bad"; s.textContent=`Use all six cards first (${seq.length} of 6).`; return; }
+  const n=[...seq].filter((l,i)=>l===ANSWER[i]).length; drawSeq(true);
+  s.className="say "+(n===6?"good":"bad");
+  s.textContent = n===6 ? `All six in the right place! Your order is ${seq.join(" ")}. Captain: type it in the Zoom chat.` : `${n} of 6 are in the right spot (green). Captain: type your letters ${seq.join(" ")} in the Zoom chat. We reveal the answer together.`;
+};
+$("#bonus").addEventListener("input",()=>store.set("bonus",$("#bonus").value));
+
+/* chopper animation */
+let chunkTimer=null;
+$("#chunks").innerHTML = "<div></div>".repeat(8);
+function stream(fast){
+  clearInterval(chunkTimer); const cs=$$("#chunks div"); cs.forEach(c=>c.className=""); let i=0;
+  $("#chunksay").textContent = fast ? "Fast Wi-Fi: after the first piece, the app grabs big sharp pieces. The video plays without stopping." : "Slow Wi-Fi: the app grabs small blurry pieces so the video keeps playing instead of freezing.";
+  chunkTimer=setInterval(()=>{ if(i>=cs.length){clearInterval(chunkTimer);return;} cs[i].className = (fast && i>0) ? "got" : "blur"; i++; }, fast?250:700);
+}
+$("#fastBtn").onclick=()=>stream(true); $("#slowBtn").onclick=()=>stream(false);
+
+/* code editor */
+const code1=$("#code1");
+code1.value = store.get("code1") || STARTER1;
+code1.addEventListener("input",()=>store.set("code1",code1.value));
+code1.addEventListener("keydown",e=>{ if(e.key==="Tab"){ e.preventDefault(); const s=code1.selectionStart; code1.setRangeText("    ",s,code1.selectionEnd,"end"); } if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); $('[data-run="1"]').click(); } });
+$('[data-reset="1"]').onclick = ()=>{ code1.value=STARTER1; store.set("code1",STARTER1); };
+$$("[data-mix]").forEach(b=>b.onclick=()=>{ const [k,v]=b.dataset.mix.split("="); code1.value = code1.value.replace(new RegExp("^"+k+"\\s*=.*$","m"), `${k} = ${v}`); store.set("code1",code1.value); });
+
+/* team plan checkboxes */
+const ticks = store.get("ticks")||{};
+$$("[data-tp]").forEach(cb=>{ const k="tp"+cb.dataset.tp; cb.checked=!!ticks[k]; cb.onchange=()=>{ticks[k]=cb.checked; store.set("ticks",ticks);}; });
+
+/* system card */
+const sys = store.get("sys")||{};
+$("#app").value=sys.app||""; $("#jobs").value=sys.jobs||""; $("#test").value=sys.test||"";
+$("#sysBtn").onclick = ()=>{
+  const a=$("#app").value.trim(), j=$("#jobs").value.split("\n").map(x=>x.trim()).filter(Boolean), t=$("#test").value.trim(), s=$("#sysCard"); s.hidden=false;
+  if (!a||j.length<2){ s.className="say bad"; s.textContent="Write your app in one sentence and at least two job cards."; return; }
+  store.set("sys",{app:a,jobs:$("#jobs").value,test:t});
+  s.className="say good";
+  s.innerHTML = `<b>${esc(a)}</b>${me.team?` · ${esc(me.team)}`:""}<br>${j.map(esc).join(" → ")}${t?`<br>7 PM test: ${esc(t)}`:""}<br><span class="small">Presenter: hold your drawing up to the camera at Show &amp; share.</span>`;
+};
+
+/* Python (Pyodide) */
+let py=null, booting=false;
+async function bootPython(){
+  if (py||booting) return; booting=true;
+  try{ py = await loadPyodide(); $$("[data-run]").forEach(b=>{b.disabled=false; b.textContent="▶ Run";}); }
+  catch(e){ $$("[data-run]").forEach(b=>b.textContent="Python didn't load"); $("#out1").textContent="Python couldn't load. Check your internet and refresh the page."; }
+}
+function friendly(msg){
+  const last = msg.trim().split("\n").pop();
+  const tips = [[/NameError: name '(\w+)'/,m=>`Python doesn't know the word "${m[1]}". Is there a box with that label? Check the spelling. Python cares about capital letters too!`],
+    [/SyntaxError/,()=>"Something's off with the punctuation. Look for a missing quote \", bracket ( ) or comma."],
+    [/IndentationError/,()=>"The spaces at the start of a line are mixed up. Line them up with the line above."],
+    [/ZeroDivisionError/,()=>"You can't divide by zero! Your Wi-Fi speed needs to be more than 0."]];
+  for (const [re,f] of tips){ const m=last.match(re); if(m) return "Oops! "+f(m)+"\n\n("+last+")"; }
+  return "Oops! "+last;
+}
+$('[data-run="1"]').onclick = function(){
+  if (!py) return; const btn=this, out=$("#out1");
+  out.className="out"; out.textContent="Running…"; btn.disabled=true;
+  setTimeout(()=>{
+    let buf=""; const g = py.globals.get("dict")();
+    py.setStdout({batched:s=>buf+=s+"\n"}); py.setStderr({batched:s=>buf+=s+"\n"});
+    py.setStdin({stdin:()=>window.prompt("Python is asking:") ?? ""});
+    try{ py.runPython(code1.value, {globals:g}); out.textContent = buf || "(Your code ran, but didn't print anything.)"; }
+    catch(e){ out.className="out err"; out.textContent = (buf ? buf+"\n" : "") + friendly(String(e.message||e)); }
+    g.destroy(); btn.disabled=false;
+  }, 30);
+};
+
+/* stars */
+$("#stars").innerHTML = [1,2,3,4,5].map(n=>`<button aria-label="${n} star${n>1?"s":""}" data-s="${n}">★</button>`).join("");
+$("#stars").addEventListener("click",e=>{const b=e.target.closest("[data-s]"); if(!b) return; stars=+b.dataset.s; $$("#stars button").forEach((x,i)=>x.classList.toggle("on",i<stars));});
+
+/* restore */
+const saved = store.get("me"); if (saved && saved.name){ me=saved; $("#nm").value=me.name; $("#tm").value=me.team; }
+const sp = store.get("picks"); if (sp){ picks=sp; Object.entries(sp).forEach(([q,i])=>{ const b=document.querySelectorAll(`.opts[data-q="${q}"] .opt`)[i]; if(b) b.classList.add("picked"); }); }
+seq = store.get("seq")||[]; drawSeq(false); $("#bonus").value = store.get("bonus")||"";
+showWho(); go(saved && saved.name ? (store.get("step")||0) : 0);
+}
+</script>
+</body>
+</html>
