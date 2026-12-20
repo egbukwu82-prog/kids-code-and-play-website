@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KCAP Holiday Coding Quest</title>
+<meta name="claude:search" content="A holiday game for Kids Code and Play Cohort 3. Three worlds (the Waiter, the Box Factory, the Video Highway) plus a boss level, each with quick tap and type challenges about APIs, Python variables and how YouTube works. Kids earn stars, badges and a quest card to show when class resumes. Pixel-art Rockies night sky in navy, orange and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F4F6FA;--paper:#fff;--ink:#15213B;--muted:#4B5774;--line:#D9DFEA;--sun:#D9501F;--sun-ink:#fff;--gold:#E9A92A;--pine:#1C7558;--sky:#2C5AA6;--tint-sun:#FCEBE3;--tint-pine:#E2F2EB;--tint-gold:#FBF1DC;--code-bg:#15213B;--code-ink:#EDF1F8;--night:#15213B;
+--f-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;--f-pixel:"Pixelify Sans","Courier New",monospace;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0D1322;--paper:#151D31;--ink:#EDF1F8;--muted:#A5AFC5;--line:#28334D;--sun:#FF7E4A;--sun-ink:#1A0E08;--gold:#F5C25A;--pine:#4CC195;--sky:#86A8EA;--tint-sun:#3A1E14;--tint-pine:#123326;--tint-gold:#33280F;--code-bg:#0A0F1B;--night:#0A0F1B}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0D1322;--paper:#151D31;--ink:#EDF1F8;--muted:#A5AFC5;--line:#28334D;--sun:#FF7E4A;--sun-ink:#1A0E08;--gold:#F5C25A;--pine:#4CC195;--sky:#86A8EA;--tint-sun:#3A1E14;--tint-pine:#123326;--tint-gold:#33280F;--code-bg:#0A0F1B;--night:#0A0F1B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--f-body);overflow-x:clip}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+h1,h2,h3{line-height:1.08;text-wrap:balance}
+.inner{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.px{font-family:var(--f-pixel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--night);color:#EDF1F8}
+.hero .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end;padding-top:clamp(24px,4vw,44px)}
+.hero h1{font-family:var(--f-pixel);font-size:clamp(38px,6vw,58px);margin:4px 0 10px;color:#fff}
+.hero p{margin:0 0 14px;color:#C9D3E6;max-width:44ch}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.hud span{font-family:var(--f-pixel);font-size:17px;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2)}
+.hud b{color:var(--gold)}
+.hero svg{display:block;width:100%;height:auto}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.who label{color:#C9D3E6;font-size:16px}
+input[type=text]{font:18px var(--f-body);padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:11em;min-height:48px}
+@media (max-width:760px){.hero .inner{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:200px}}
+</style>
+<header class="hero">
+  <div class="inner">
+    <div>
+      <p class="px" style="color:var(--gold);margin:0">Kids Code and Play · Holiday break</p>
+      <h1>Holiday Code Quest</h1>
+      <p>Clear 3 worlds and beat the boss before class is back on <b>Sunday, January 10</b>. Collect stars, win badges, and show your quest card on Zoom!</p>
+      <div class="who"><label for="name">Player name</label><input id="name" type="text" maxlength="16" autocomplete="off" placeholder="Your first name"></div>
+      <div class="hud"><span>⭐ <b id="stars">0</b> / 48</span><span>🏅 <b id="badges">0</b> / 4</span><span id="days">&nbsp;</span></div>
+    </div>
+    <svg viewBox="0 0 64 34" shape-rendering="crispEdges" role="img" aria-label="Pixel art Rockies at night with a flag marked 10">
+      <rect width="64" height="34" fill="#15213B"/>
+      <g fill="#EDF1F8"><rect x="6" y="3" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="27" y="2" width="1" height="1"/><rect x="38" y="6" width="1" height="1"/><rect x="47" y="2" width="1" height="1"/><rect x="60" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/></g>
+      <g fill="#E9A92A"><rect x="52" y="4" width="4" height="4"/><rect x="51" y="5" width="1" height="2"/><rect x="56" y="5" width="1" height="2"/><rect x="53" y="3" width="2" height="1"/><rect x="53" y="8" width="2" height="1"/></g>
+      <path fill="#2C5AA6" d="M0 34V22h2v-2h2v-2h2v-2h2v-2h2v2h2v2h2v2h2v2h2v-2h2v-2h2v-2h2v-2h2v-2h2v2h2v2h2v2h2v2h2v-2h2v-2h2v-2h2v2h2v2h2v2h2v2h2v2h2v2h2v2h4v10z"/>
+      <path fill="#EDF1F8" d="M8 14h2v2h2v1h-2v-1h-2v1H6v-1h2zM26 10h2v2h2v2h-2v-1h-2v1h-2v-2h2zM44 14h2v2h2v1h-2v-1h-2v1h-2v-1h2z"/>
+      <path fill="#1C7558" d="M0 34v-4h2v-2h1v2h2v-3h1v3h3v-2h1v2h4v-3h1v3h5v-2h1v2h6v-3h1v3h4v-2h1v2h5v-3h1v3h4v-2h1v2h5v-3h1v3h4v4z"/>
+      <rect x="0" y="32" width="64" height="2" fill="#EDF1F8"/>
+      <g fill="#D9501F"><rect x="40" y="25" width="1" height="7"/><rect x="41" y="25" width="5" height="3"/></g>
+      <text x="41.7" y="27.5" font-size="2.3" fill="#fff" font-family="monospace">10</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+.map{padding:clamp(24px,4vw,40px) 0 12px}
+.map h2,.play h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
+.worlds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.w{display:grid;gap:8px;align-content:start;text-align:left;padding:16px;border-radius:12px;border:3px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.w:hover{border-color:var(--muted)}
+.w[aria-current=true]{border-color:var(--sun);box-shadow:5px 5px 0 var(--sun)}
+.w[disabled]{opacity:.55;cursor:not-allowed}
+.w .icon{font-size:34px;line-height:1}
+.w b{font-size:20px;line-height:1.15}
+.w small{color:var(--muted);font-size:15px}
+.w .st{font-family:var(--f-pixel);color:var(--gold);font-size:17px;letter-spacing:1px}
+.w .badge{font-family:var(--f-pixel);font-size:14px;color:var(--pine)}
+@media (max-width:860px){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="map inner" id="map">
+  <h2>Pick a world</h2>
+  <p class="sub">Each world goes with one of our classes. Clear a world to win its badge. Win all three to unlock the boss!</p>
+  <div class="worlds" id="worlds"></div>
+</section>
+
+<style>
+.play{padding:16px 0 40px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.box{background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+.whead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.whead h2{margin:0}
+.review{font-weight:700;text-decoration:none;padding:9px 16px;border-radius:8px;border:2px solid var(--ink);color:var(--ink);background:var(--tint-gold);box-shadow:3px 3px 0 var(--ink);font-size:16px}
+.steps{display:flex;gap:6px;margin:0 0 16px}
+.steps i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.steps i.on{background:var(--gold)}.steps i.ok{background:var(--pine)}
+.story{background:var(--tint-gold);border-radius:10px;padding:14px 16px;margin:0 0 16px}.story p{margin:0}.story .px{color:var(--sun);font-size:15px;margin:0 0 4px}.story summary{cursor:pointer;color:var(--sky);min-height:32px}.story summary+p{margin-top:6px}
+.ctx{margin:0 0 8px;max-width:64ch}
+.q{font-size:clamp(21px,2.6vw,26px);font-weight:700;margin:0 0 12px}
+pre.code{margin:0 0 14px;padding:14px 16px;border-radius:10px;background:var(--code-bg);color:var(--code-ink);font:17px/1.65 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code .tok{cursor:pointer;border-radius:4px;padding:1px 2px;border:0;background:transparent;color:inherit;font:inherit}
+pre.code .tok:hover{background:rgba(255,255,255,.15)}
+pre.code .tok.bad{background:var(--sun);color:#fff}
+pre.code .tok.good{background:var(--pine);color:#fff}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:700 18px var(--f-body);padding:14px 16px;border-radius:10px;border:3px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:56px}
+.opt:hover{border-color:var(--muted)}
+.opt.no{border-color:var(--sun);background:var(--tint-sun);text-decoration:line-through}
+.opt.yes{border-color:var(--pine);background:var(--tint-pine)}
+.opt code,.q code{font-family:var(--f-mono);font-size:.92em}
+.type{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.type input{width:8em;font:20px var(--f-mono)}
+.go{font:700 18px var(--f-body);padding:12px 24px;border-radius:10px;border:2px solid var(--ink);background:var(--sun);color:var(--sun-ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;min-height:52px}
+.go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.cardbtn{font:700 17px var(--f-body);padding:14px 10px;border-radius:10px;border:3px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:64px}
+.cardbtn span{display:block;font-size:26px}
+.cardbtn[disabled]{opacity:.35;cursor:default}
+.order{font-family:var(--f-pixel);font-size:17px;min-height:30px;margin:0 0 10px}
+.fb{margin-top:14px;border-radius:10px;padding:12px 16px;font-weight:700}
+.fb.yes{background:var(--tint-pine);border-left:6px solid var(--pine)}
+.fb.no{background:var(--tint-sun);border-left:6px solid var(--sun)}
+.fb p{margin:4px 0 0;font-weight:400}
+.next{margin-top:12px}
+.side{display:grid;gap:14px}
+.qc{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px;text-align:center}
+.qc .t{font-family:var(--f-pixel);font-size:15px;opacity:.8}
+.qc .n{font-family:var(--f-pixel);font-size:28px;margin:4px 0}
+.qc .s{font-family:var(--f-pixel);font-size:20px;color:var(--gold)}
+.qc .b{display:flex;justify-content:center;gap:8px;font-size:28px;margin-top:8px}
+.qc .b span{opacity:.25}.qc .b span.got{opacity:1}
+.qc small{display:block;margin-top:8px;font-size:14px;opacity:.85}
+.streak{background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:14px}
+.streak h3{margin:0 0 8px;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:var(--bg);font-size:13px;color:var(--muted)}
+.cal span.hit{background:var(--gold);color:#15213B;font-weight:700}
+.cal span.today{outline:2px solid var(--sun)}
+.cal span.end{background:var(--sun);color:#fff;font-weight:700}
+.bonus{font-size:15px;color:var(--muted)}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.fb.yes{animation:pop .25s ease-out}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="play inner" id="play">
+  <div class="stage">
+    <div class="box" id="game" aria-live="polite"></div>
+    <aside class="side">
+      <div class="qc" id="qcard"></div>
+      <div class="streak"><h3>🔥 Holiday streak</h3><div class="cal" id="cal"></div><p class="bonus" style="margin:8px 0 0">Play on a day and it turns gold. Flag = class is back!</p></div>
+      <p class="bonus">Want to write real code too? Try the <a href="https://kidscodeandplay.org/practice/session-1.html" target="_blank" rel="noopener">Session 1 practice missions</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--night);color:#C9D3E6;padding:24px 0;font-size:15px}
+.foot b{color:#fff}
+</style>
+<footer class="foot"><div class="inner">
+  <p><b>Build it. Break it. Fix it.</b> Stuck? Bring it to class on January 10. Your stars are saved on this device only. Nothing is sent anywhere.</p>
+</div></footer>
+
+<script>
+{
+const WORLDS = [
+  {id:"w1", icon:"🍽️", name:"The Waiter", cls:"Session 1 · APIs", badge:"Waiter Whisperer", link:"https://kidscodeandplay.org/learn/session-1.html",
+   story:"Think about eating at a restaurant. You don't walk into the kitchen to cook. You tell the waiter what you want, the waiter takes your order to the kitchen, and comes back with your food. Apps work the same way. When a weather app shows today's temperature, it didn't measure it itself. It asked a waiter to fetch it from a kitchen full of weather data. In coding, that waiter has a name: an <b>API</b>.", ch:[
+    {k:"pick", s:"Let's start with the restaurant itself.", q:"Who carries your order to the kitchen?", o:["You walk into the kitchen yourself","The waiter","The chef comes out to your table"], a:1,
+     why:"The waiter goes between you and the kitchen. In an app, the API is the waiter: it goes between your app and the data."},
+    {k:"pick", s:"Now our app is hungry for weather. A waiter can only bring what you ask for, so the order has to be clear: <i>where</i> (the place on the map) and <i>what</i> (the temperature).", q:"What should the app hand to the waiter?", o:["An order: the place and what we want","A photo of the sky","Nothing, the waiter will guess"], a:0,
+     why:"Our order said the place (Calgary's map numbers, called latitude and longitude) and what we wanted (the temperature)."},
+    {k:"bug", s:"Here's our order written in Python. The kitchen sent it back and said “I don't understand this order!” Kitchens are picky: every word must be spelled exactly right.", q:"Bug hunt! Tap the word that's spelled wrong.", code:['order = {"latitude": 51.05, "longitude": -114.07,\n         "current": ','#"temprature_2m"','}'], fix:"temperature_2m",
+     why:"It should say <code>temperature_2m</code> (the temperature 2 metres above the ground). One missing letter, and the kitchen can't read the order."},
+    {k:"pick", s:"The order is fixed! These two lines send the waiter off with the order, then print what comes back.", q:"What will Python print?", code:'answer = requests.get(url, params=order).json()\nprint(answer["current"]["temperature_2m"])', o:["The word temperature","A number, like -8.4","The word Calgary"], a:1,
+     why:"The waiter brings back real data, and we print the temperature number, like -8.4 degrees. You've used an API!"}
+  ]},
+  {id:"w2", icon:"📦", name:"The Box Factory", cls:"Session 2 · Variables", badge:"Box Master", link:"https://kidscodeandplay.org/learn/session-2.html",
+   story:"Picture a busy café with 50 hot chocolates on the counter. How do you know which cup is yours? Your name is written on it! Python does the same thing. When it needs to remember something, like a name, a score or a temperature, it puts it in a box with a label on it. That labelled box is called a <b>variable</b>. The <code>=</code> sign means “gets”: <code>name = \"Zina\"</code> means <i>the box called name gets Zina</i>.", ch:[
+    {k:"pick", s:"Here's a box with a label. The label is <code>name</code>, and what's inside is <code>\"Zina\"</code>. When we print the box, Python opens it and shows what's inside.", q:"What will Python print?", code:'name = "Zina"\nprint("Hi", name)', o:["Hi name","Hi Zina","Zina Hi"], a:1,
+     why:"Python looked inside the box called <code>name</code> and found Zina."},
+    {k:"type", s:"Boxes can change. In a game, your score box starts at 0 and goes up every time you get points. <code>score = score + 10</code> means: <i>the score box gets whatever was in it, plus 10 more</i>. Follow it line by line.", q:"What number is in the score box at the end?", code:"score = 0\nscore = score + 10\nscore = score + 10\nscore = score + 10\nprint(score)", ans:["30"],
+     why:"0, then 10, then 20, then 30. Each line adds 10 to what was already in the box."},
+    {k:"type", s:"Your turn to be the coder. You want to finish the game with exactly 50 points, using just one line that adds points.", q:"What number goes in the blank?", code:"score = 0\nscore = score + ___\nprint(score)", ans:["50"],
+     why:"The box starts at 0. Add 50, and the box holds 50."},
+    {k:"bug", s:"Uh oh. This code crashed, and Python said “I can't find a box with that name.” Python only finds a box if the label matches <i>exactly</i>, like your name on the café cup.", q:"Bug hunt! Tap the label that's spelled wrong.", code:['favourite_food = "jollof rice"\nprint("My favourite food is", ','#favourite_fod',')'], fix:"favourite_food",
+     why:"The box is labelled <code>favourite_food</code>, but the second line asked for <code>favourite_fod</code>. Fix the spelling and Python finds it."}
+  ]},
+  {id:"w3", icon:"📺", name:"The Video Highway", cls:"Session 3 · How YouTube works", badge:"System Designer", link:"https://kidscodeandplay.org/learn/session-3.html",
+   story:"You tap play, and one second later the video starts. But that video wasn't made on your phone. It travelled to you! YouTube isn't one big program. It's a team of jobs passing the video along, like a relay race. Planning those jobs and the arrows between them, before building anything, is called <b>system design</b>.", ch:[
+    {k:"order", s:"Here are the six jobs on the team. A creator films a video, and at the end, you watch it on your screen. Everything else happens in between.", q:"Tap the six jobs in the order they happen.", cards:[["🎥","Camera"],["✂️","Chopper"],["🏢","Warehouse"],["🏪","Corner store"],["🤵","Waiter"],["📱","Screen"]],
+     why:"The Camera films. The Chopper cuts the video into small pieces. The Warehouse keeps it safe forever. The Corner store keeps a copy near your city. The Waiter (our API again!) carries it to you. The Screen plays it."},
+    {k:"pick", s:"Why chop the video at all? Let's do the maths. Videos are measured in megabytes (MB), and Wi-Fi brings a few MB every second. The <code>/</code> sign means divide: size ÷ speed = seconds you wait.", q:"If you had to wait for the whole video, how long would that be?", code:"video_mb = 300\nwifi_speed = 5\nwhole_wait = video_mb / wifi_speed\nprint(whole_wait)", o:["60 seconds","305 seconds","1500 seconds"], a:0,
+     why:"300 ÷ 5 = 60 seconds. A whole minute of staring at a spinning circle! That's why YouTube doesn't make you wait for the whole thing."},
+    {k:"type", s:"Instead, the Chopper cuts the video into small pieces, 3 MB each. Your screen plays piece 1 while the next pieces are still on their way.", q:"How many pieces does the Chopper make?", code:"video_mb = 300\npiece_mb = 3\npieces = video_mb / piece_mb\nprint(pieces)", ans:["100","100.0"],
+     why:"300 ÷ 3 = 100 pieces. The first piece arrives in less than a second, so the video starts right away."},
+    {k:"pick", s:"Last trick. The big Warehouse is far away, about 2,000 km, in California. So popular videos get copied into corner stores in big cities, sometimes just across town from you.", q:"Why keep copies in a corner store near you?", o:["So the video only travels across town, not 2,000 km","Because the warehouse is full","So you can buy snacks"], a:0,
+     why:"A short trip is a fast trip. And if one corner store breaks, another one still has a copy. Engineers call this a CDN (content delivery network)."}
+  ]},
+  {id:"boss", icon:"🐉", name:"Boss level", cls:"All three classes", badge:"Quest Champion", lock:true,
+   story:"You're the engineer now! You're designing a holiday music app. It needs an API, labelled boxes and a smart system so songs start fast. Use everything you learned in all three classes to beat the boss.", ch:[
+    {k:"pick", s:"Your music app wants to show the weather next to the playlist, so it needs data from a weather kitchen.", q:"Who fetches the weather data for your app?", o:["The waiter (the API)","The Chopper","The score box"], a:0,
+     why:"Whenever an app asks somewhere else for data, the API is the waiter."},
+    {k:"type", s:"Your app sends songs one at a time, like YouTube's pieces. Each song is 4 MB, and the Wi-Fi brings 2 MB every second. Remember: size ÷ speed = seconds to wait.", q:"How many seconds until the first song plays?", code:"song_mb = 4\nwifi_speed = 2\nfirst_wait = song_mb / wifi_speed\nprint(first_wait)", ans:["2","2.0"],
+     why:"4 ÷ 2 = 2 seconds. Sending one song at a time means you start listening fast."},
+    {k:"bug", s:"Your playlist box is labelled <code>songs</code>. But this line crashed. Remember the café cups: the label must match exactly.", q:"Tap the bug!", code:['songs = 12\nprint("My playlist has", ','#song',', "songs")'], fix:"songs",
+     why:"The box is called <code>songs</code> (with an s), so the label in the print line needs the s too."},
+    {k:"pick", s:"Final round. It's 7 PM on Christmas Eve, and everyone in Calgary presses play at the same time.", q:"What keeps your app fast for everyone?", o:["Copies in corner stores near everyone","One giant computer far away","Turning off the Wi-Fi"], a:0,
+     why:"You beat the boss! Spreading copies close to people is real system design. See you on January 10!"}
+  ]}
+];
+const TOTAL = WORLDS.reduce((n,w)=>n+w.ch.length,0)*3;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "kcap-holiday-quest-v3";
+let S = {name:"", stars:{}, days:[], w:0, c:0};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+let tries = 0, done = false, picked = [];
+
+const ymd = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const starsIn = w => w.ch.reduce((n,_,i)=>n+(S.stars[w.id+i]||0),0);
+const cleared = w => w.ch.every((_,i)=>S.stars[w.id+i]);
+const bossOpen = () => WORLDS.slice(0,3).every(cleared);
+const total = () => Object.values(S.stars).reduce((a,b)=>a+b,0);
+
+function hud(){
+  $("stars").textContent = total();
+  const got = WORLDS.filter(cleared);
+  $("badges").textContent = got.length;
+  const now = new Date(), back = new Date(2027,0,10), d = Math.round((back - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  $("days").innerHTML = d > 1 ? `📅 <b>${d}</b> days to class` : d === 1 ? "📅 <b>Class is tomorrow!</b>" : "📅 <b>Class is back!</b>";
+  $("worlds").innerHTML = WORLDS.map((w,i)=>{ const lock = w.lock && !bossOpen();
+    return `<button type="button" class="w" data-w="${i}" aria-current="${i===S.w}"${lock?" disabled":""}><span class="icon">${lock?"🔒":w.icon}</span><b>${w.name}</b><small>${w.cls}</small><span class="st">${"★".repeat(starsIn(w))}${"☆".repeat(w.ch.length*3-starsIn(w))}</span>${cleared(w)?`<span class="badge">🏅 ${w.badge}</span>`:""}</button>`; }).join("");
+  const nm = esc(S.name.trim() || "Player");
+  $("qcard").innerHTML = `<div class="t">KCAP Quest card</div><div class="n">${nm}</div><div class="s">★ ${total()} / ${TOTAL}</div><div class="b">${WORLDS.map(w=>`<span class="${cleared(w)?"got":""}" title="${w.badge}">${w.icon}</span>`).join("")}</div><small>${got.length===4?"Quest champion! Hold this up on Zoom on Jan 10.":"Hold this up on Zoom on January 10"}</small>`;
+  const start = new Date(2026,11,20), today = ymd(now); let cells = "";
+  for (let i=0;i<21;i++){ const d2 = new Date(start); d2.setDate(start.getDate()+i); const k = ymd(d2);
+    cells += i===20 ? `<span class="end" title="Jan 10">🚩</span>` : `<span class="${S.days.includes(k)?"hit":""}${k===today?" today":""}" title="${d2.toDateString()}">${d2.getDate()}</span>`; }
+  $("cal").innerHTML = cells;
+}
+
+function code(c){
+  if (Array.isArray(c)) return `<pre class="code">${c.map(p => p.startsWith("#") ? `<button type="button" class="tok" data-bug="1">${esc(p.slice(1))}</button>` : p.split(/(\s+|[(),=:{}"]+)/).filter(Boolean).map(t => /^\s+$|^[(),=:{}"]+$/.test(t) ? esc(t) : `<button type="button" class="tok">${esc(t)}</button>`).join("")).join("")}</pre>`;
+  return c ? `<pre class="code">${esc(c)}</pre>` : "";
+}
+
+function render(){
+  const w = WORLDS[S.w], c = w.ch[S.c]; tries = 0; done = false; picked = [];
+  let body = "";
+  if (c.k === "pick") body = `<div class="opts">${c.o.map((o,i)=>`<button type="button" class="opt" data-o="${i}">${o}</button>`).join("")}</div>`;
+  if (c.k === "type") body = `<form class="type" id="tf"><label for="ans" class="px">Your answer</label><input id="ans" type="text" inputmode="decimal" autocomplete="off"><button class="go" type="submit">Check</button></form>`;
+  if (c.k === "order") body = `<p class="order" id="ord">Your order: </p><div class="cards">${c.cards.map((x,i)=>`<button type="button" class="cardbtn" data-c="${i}"><span>${x[0]}</span>${x[1]}</button>`).join("")}</div><button type="button" class="go" id="undo" style="background:var(--paper);color:var(--ink)">Start over</button>`;
+  const shuffle = c.k === "order";
+  $("game").innerHTML = `<div class="whead"><h2>${w.icon} ${w.name}</h2>${w.link?`<a class="review" href="${w.link}" target="_blank" rel="noopener">Review the class page</a>`:""}</div>
+    <div class="steps">${w.ch.map((_,i)=>`<i class="${S.stars[w.id+i]?"ok":i===S.c?"on":""}"></i>`).join("")}</div>
+    ${S.c===0?`<div class="story"><p class="px">The story</p><p>${w.story}</p></div>`:`<details class="story"><summary class="px">Remind me of the story</summary><p>${w.story}</p></details>`}
+    <p class="px" style="color:var(--sun);margin:0 0 4px">Challenge ${S.c+1} of ${w.ch.length}</p>
+    <p class="ctx">${c.s}</p>
+    <p class="q">${c.q}</p>${c.k==="bug"?code(c.code):code(c.code)}${body}<div id="fb"></div>`;
+  if (shuffle) { const box = $("game").querySelector(".cards"); [...box.children].sort(()=>Math.random()-.5).forEach(n=>box.appendChild(n)); }
+  hud();
+}
+
+function finish(ok, extra){
+  const w = WORLDS[S.w], c = w.ch[S.c];
+  if (!ok) { tries++; $("fb").innerHTML = `<div class="fb no">Not quite, try again!${tries>=2 && c.k!=="order" ? `<p>Hint: ${c.why}</p>` : ""}</div>`; return; }
+  done = true;
+  const st = Math.max(1, 3 - tries), key = w.id + S.c;
+  S.stars[key] = Math.max(S.stars[key]||0, st);
+  const t = ymd(new Date()); if (!S.days.includes(t)) S.days.push(t);
+  save();
+  const last = S.c === w.ch.length - 1;
+  const wonBadge = last && cleared(w);
+  $("fb").innerHTML = `<div class="fb yes">${"⭐".repeat(st)} ${["","Got it!","Nice work!","Perfect, first try!"][st]}<p>${c.why}</p>${wonBadge?`<p><b>🏅 Badge unlocked: ${w.badge}!</b></p>`:""}</div>
+    <button type="button" class="go next" id="nx">${last ? (S.w<3 && bossOpen() ? "On to the boss! 🐉" : "Back to the map") : "Next challenge →"}</button>`;
+  hud();
+}
+
+$("game").addEventListener("click", e => {
+  const w = WORLDS[S.w], c = w.ch[S.c];
+  if (e.target.closest("#nx")) {
+    if (S.c < w.ch.length - 1) { S.c++; }
+    else if (S.w < 3 && bossOpen()) { S.w = 3; S.c = 0; }
+    else { S.c = 0; save(); hud(); $("map").scrollIntoView({behavior:"smooth"}); render(); return; }
+    save(); render(); return;
+  }
+  if (done) return;
+  const o = e.target.closest(".opt");
+  if (o) { const ok = +o.dataset.o === c.a; o.classList.add(ok?"yes":"no"); finish(ok); return; }
+  const t = e.target.closest(".tok");
+  if (t && c.k === "bug") { const ok = t.dataset.bug === "1"; t.classList.add(ok?"good":"bad"); if (ok) t.textContent = c.fix.match(/^"/)?c.fix:(t.textContent.startsWith('"')?`"${c.fix}"`:c.fix); finish(ok); return; }
+  const cb = e.target.closest(".cardbtn");
+  if (cb) { picked.push(+cb.dataset.c); cb.disabled = true; $("ord").textContent = "Your order: " + picked.map(i=>c.cards[i][1]).join(" → ");
+    if (picked.length === c.cards.length) { const ok = picked.every((v,i)=>v===i); finish(ok); if (!ok) { picked = []; setTimeout(()=>{ if(!done){ $("game").querySelectorAll(".cardbtn").forEach(b=>b.disabled=false); $("ord").textContent="Your order: "; } },900); } }
+    return; }
+  if (e.target.closest("#undo")) { picked = []; $("game").querySelectorAll(".cardbtn").forEach(b=>b.disabled=false); $("ord").textContent = "Your order: "; }
+});
+$("game").addEventListener("submit", e => {
+  e.preventDefault(); if (done) return;
+  const c = WORLDS[S.w].ch[S.c], v = $("ans").value.trim().replace(/\s+seconds?$/i,"");
+  finish(c.ans.includes(v));
+});
+$("worlds").addEventListener("click", e => { const b = e.target.closest(".w"); if (!b || b.disabled) return;
+  S.w = +b.dataset.w; const w = WORLDS[S.w]; const first = w.ch.findIndex((_,i)=>!S.stars[w.id+i]); S.c = first < 0 ? 0 : first; save(); render(); $("play").scrollIntoView({behavior:"smooth"}); });
+$("name").value = S.name;
+$("name").addEventListener("input", e => { S.name = e.target.value; save(); hud(); });
+if (WORLDS[S.w].lock && !bossOpen()) { S.w = 0; S.c = 0; }
+render();
+}
+</script>
+</body>
+</html>
