@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas from Kids Code and Play</title>
+<meta name="description" content="Light the tree with code, break it, fix it and open four presents.">
+<link rel="canonical" href="https://kidscodeandplay.org/christmas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids Code and Play">
+<meta property="og:url" content="https://kidscodeandplay.org/christmas/">
+<meta property="og:title" content="Merry Christmas from Kids Code and Play">
+<meta property="og:description" content="Tap to play: light the tree with code, break it, fix it and open four presents.">
+<meta property="og:image" content="https://kidscodeandplay.org/christmas/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An interactive Christmas greeting card from Kids Code and Play. A pixel-art night scene of the Rockies has a Christmas tree controlled by a few lines of Python-style code: change the lights, snow and name, break the program and fix it, open four presents, and play a chiptune Jingle Bells.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@500&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Prairie Pixel at night: one palette in both themes, because the scene is a night sky */
+:root{color-scheme:dark;--night:#0B1024;--ink:#15213B;--text:#F2F5FB;--soft:#CBD6EE;--sun:#FF7E4A;--gold:#F5C25A;--pine:#4CC195;--ide:#0F1830;
+--px:"Pixelify Sans","Courier New",monospace;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--disp:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.scene{position:relative;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.grid{position:relative;max-width:1240px;margin:auto;padding:24px max(16px,4vw) 36px;display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr);pointer-events:none}
+.grid a,.grid button,.grid input,.ide{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.1rem var(--disp)}
+.brand svg{width:32px;height:32px}
+h1{font:700 clamp(2.5rem,1.7rem + 3.4vw,4.2rem)/1 var(--px);margin:22px 0 14px;overflow-wrap:anywhere}
+.msg{margin:0;max-width:46ch;color:var(--text)}
+.msg+.msg{margin-top:8px;color:var(--soft)}
+.stage{position:relative;height:430px}
+.gifts{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px}
+.gift{border:0;background:none;padding:0;width:72px;font:700 1rem/1 var(--px);color:var(--ink);transition:transform .15s}
+.gift:hover{transform:translateY(-6px)}
+.gift svg{display:block;width:56px;height:52px;margin:0 auto 5px}
+.gift.open svg .lid{transform:translate(2px,-3px)}
+.ide{background:var(--ide);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--sun);border-radius:6px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;background:#1B2547;color:var(--soft);font:500 14px var(--mono)}
+.code{padding:10px 14px 6px;font:500 clamp(13px,.72rem + .35vw,15px)/1 var(--mono);counter-reset:n}
+.ln{counter-increment:n;display:flex;flex-wrap:wrap;align-items:center;min-height:34px;padding:2px 6px 2px 2.2em;position:relative;border-radius:3px}
+.ln::before{content:counter(n);position:absolute;left:4px;color:#7583AC}
+.ln.on{background:#4cc19533}.ln.bad{background:#ff7e4a40}
+.tok,#name{height:32px;border:0;border-bottom:2px dashed var(--gold);background:#f5c25a1f;color:#FFD98C;padding:0 7px;border-radius:3px 3px 0 0;font-size:inherit}
+.tok:hover{background:#f5c25a40}
+#name{font-size:16px;width:9.5em}
+.s{color:#8FE3B5}
+.btns{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px 12px}
+.b{min-height:44px;padding:0 16px;border-radius:5px;border:2px solid var(--pine);background:var(--pine);color:#08170F;font:600 1rem var(--disp)}
+.b.o{background:none;border-color:var(--sun);color:#FFB797}.b.m{background:none;border-color:#86A8EA;color:#BCD0F8}
+.b:hover{filter:brightness(1.12)}.b:disabled{opacity:.4;cursor:default}
+.out{margin:0 14px 14px;padding:10px 12px;background:#070C18;border-radius:4px;font:500 14px/1.5 var(--mono);color:#8FE3B5;min-height:42px;overflow-wrap:anywhere}
+.out.bad{color:#FFA987}
+#fix{padding:0 14px 14px;display:grid;gap:8px}#fix[hidden]{display:none}
+#fix p{margin:0;font:600 1rem var(--disp)}
+#fix button{min-height:44px;text-align:left;padding:8px 12px;border:2px solid #45568A;border-radius:5px;background:#1B2547}
+#fix button:hover{border-color:var(--gold)}#fix .no{opacity:.45}
+@media(min-width:900px){
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;padding-top:32px}
+.stage{grid-column:2;grid-row:1/3;height:auto;min-height:700px}}
+</style>
+<main class="scene" id="scene">
+<canvas id="cv" role="img" aria-label="Pixel-art night in the snowy Rockies: a glowing Christmas tree, a cabin and a small robot in a Santa hat"></canvas>
+<div class="grid">
+<header>
+<div class="brand"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#D9501F" d="M0 0h10v10H0z"/><path fill="#E9A92A" d="M1 1h2v2H1z"/><path fill="#15213B" d="M4 4h2v1h1v1h1v1h1v1h1v2H0V8h1V7h1V6h1V5h1z"/><path fill="#fff" d="M4 4h2v1H4z"/></svg>Kids Code &amp; Play</div>
+<h1>Merry Christmas, <span id="who">coders</span>!</h1>
+<p class="msg">Thank you for every question you asked, every bug you squashed and every laugh you shared this year.</p>
+<p class="msg">However your family celebrates, we wish you a warm and happy holiday. See you in the new year!</p>
+</header>
+<div class="stage" id="stage"><div class="gifts" id="gifts"></div></div>
+<section class="ide" aria-label="Christmas program">
+<div class="bar"><span>christmas.py</span><span>tap the gold words</span></div>
+<div class="code"><div class="ln">name =&nbsp;<input id="name" aria-label="Your name" maxlength="18" value="coders" autocomplete="off" spellcheck="false"></div><div id="lines"></div></div>
+<div class="btns"><button class="b" id="run">▶ Run</button><button class="b o" id="brk">Break it</button><button class="b m" id="mus" aria-pressed="false">♪ Play music</button></div>
+<div class="out" id="out" role="status">Merry Christmas, coders</div>
+<div id="fix" hidden></div>
+</section>
+</div>
+</main>
+
+<style>
+footer{background:var(--ink);padding:20px max(16px,4vw)}
+footer div{max-width:1160px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer b{font:700 1.15rem var(--px);color:var(--gold)}
+footer a{color:var(--text)}
+dialog{border:3px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--sun);background:#fff;color:var(--ink);width:min(520px,calc(100vw - 40px));padding:24px}
+dialog::backdrop{background:#0B1024cc}
+dialog h2{font:700 2.1rem/1 var(--px);margin:0 0 12px;color:#B63E13}
+dialog p{margin:0 0 12px}
+dialog pre{background:var(--ide);color:#E6ECF7;padding:14px;border-radius:4px;overflow-x:auto;font:500 14px/1.6 var(--mono);margin:0 0 12px}
+dialog .b{border-color:var(--ink);background:var(--ink);color:#fff}
+body.card .ide{display:none}body.card .grid{padding-bottom:22px;gap:0}body.card .stage{height:var(--sh)}body.card footer div{font-size:15px}
+</style>
+<footer><div><b>Build it. Break it. Fix it.</b><span>Free coding classes for kids · <a href="https://kidscodeandplay.org">kidscodeandplay.org</a></span></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div><button class="b" id="dx">Close</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PAL={rainbow:['#FF7E4A','#F5C25A','#7BE0BB','#86C5FF','#FF9FC0'],gold:['#F5C25A','#FFE7A8'],ice:['#86C5FF','#FFFFFF'],candy:['#FF5A4A','#FFFFFF']};
+const OPT={lights:['rainbow','gold','ice','candy'],snow:['gentle','flurry','blizzard'],star:['True','False'],aurora:['True','False']};
+const S={name:'coders',lights:'rainbow',snow:'gentle',star:'True',aurora:'True'};
+let grow=1,lit=1,starOn=1,power=1,bug=-1,busy=0,jump=0;
+
+/* ---------- scene ---------- */
+const cv=$('cv'),x=cv.getContext('2d'),bg=document.createElement('canvas'),tr=document.createElement('canvas');
+let P=4,C=0,R=0,hz=0,base=0,tx=0,TH=0,HW=0,bulbs=[],stars=[],flakes=[],sparks=[],tick=0;
+const seeded=s=>()=>(s=s*16807%2147483647)/2147483647;
+const N=5,half=y=>{const tl=TH/N,k=Math.min(N-1,Math.floor(y/tl)),t=(y-k*tl)/tl,a=k*.7/N;return HW*(a+((k+1)/N-a)*t)};
+function sprite(g,rows,cols,px,py){rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=cols[r[i]];if(c){g.fillStyle=c;g.fillRect(px+i,py+j,1,1)}}})}
+function layout(){
+  const sr=$('scene').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
+  P=sr.width<700?3:4;C=cv.width=bg.width=Math.ceil(sr.width/P);R=cv.height=bg.height=Math.ceil(sr.height/P);
+  const sb=st.bottom-sr.top;hz=Math.round((sb-125)/P);base=Math.round((sb-84)/P);
+  tx=Math.round((st.left-sr.left+st.width/2)/P);
+  TH=Math.round(Math.min(st.height-150,st.width*1.05,520)/P);HW=Math.round(TH*.4);
+  paintBg();paintTree();
+  if(!flakes.length||still){flakes=[];for(let i=0;i<60;i++)flakes.push(flake(Math.random()*R))}
+}
+function paintBg(){
+  const g=bg.getContext('2d'),r=seeded(2021);
+  const sky=['#0B1024','#0E1630','#121C3C','#172449','#1D2D57','#253866','#2F4576'];
+  for(let y=0;y<hz;y++){const f=y/hz*(sky.length-1),k=Math.floor(f),d=f-k;for(let i=0;i<C;i++){g.fillStyle=sky[Math.min(sky.length-1,k+((d>.75&&(i+y)%2)||(d>.9)?1:0))];g.fillRect(i,y,1,1)}}
+  stars=[];for(let i=0;i<C*hz/170;i++)stars.push([Math.floor(r()*C),Math.floor(r()*hz*.75),r()]);
+  // moon
+  const mx=Math.round(C*.93),my=Math.round(Math.min(26,R*.1)),mr=8;
+  for(let j=-mr;j<=mr;j++)for(let i=-mr;i<=mr;i++)if(i*i+j*j<mr*mr+4){g.fillStyle=i+j<-3?'#FFF6DC':i+j>7?'#D9C48E':'#F6E4B4';g.fillRect(mx+i,my+j,1,1)}
+  g.fillStyle='#D9C48E';g.fillRect(mx-3,my-2,3,2);g.fillRect(mx+2,my+3,2,2);
+  // two mountain ranges, light from the moon at right
+  const range=(amp,n,cL,cD,sn,seed)=>{const q=seeded(seed),pk=[];for(let i=0;i<n;i++)pk.push([(i+.2+q()*.6)*C/n,amp*(.6+q()*.4),.75+q()*.5]);
+    for(let i=0;i<C;i++){let h=3,p=pk[0];for(const k of pk){const v=k[1]-Math.abs(i-k[0])*k[2]+((i*7)%5<2?1:0);if(v>h){h=v;p=k}}h=Math.round(h);
+      g.fillStyle=i>p[0]?cL:cD;g.fillRect(i,hz-h,1,h+1);
+      const cap=h-p[1]*.58+((i*13)%7<3?2:0);if(cap>0){g.fillStyle=i>p[0]?sn[0]:sn[1];g.fillRect(i,hz-h,1,Math.ceil(cap*.8))}}};
+  range(Math.min(hz*.48,95),Math.max(4,Math.round(C/52)),'#5F74A8','#4A5D8F',['#DCE6F8','#9FB2D9'],77);
+  range(Math.min(hz*.3,58),Math.max(5,Math.round(C/40)),'#35487A','#283860',['#B9C9EA','#7F95C6'],311);
+  // pines
+  for(let i=0;i<C;i+=3+Math.floor(r()*4)){const h=6+Math.floor(r()*9);for(let j=0;j<h;j++){const w=Math.floor((j%4+j/2)/2.4);g.fillStyle='#14293A';g.fillRect(i-w,hz-h+j+2,w*2+1,1)}g.fillStyle='#A9BBE0';g.fillRect(i,hz-h+2,1,2)}
+  // snowfield
+  const sn=['#C4D2EE','#B7C7E8','#A9BBE1','#9BAED8','#8DA1CE'];
+  for(let i=0;i<C;i++){const w=Math.round(Math.sin(i/23)*2+Math.sin(i/9)*.8);for(let b=0;b<5;b++){g.fillStyle=sn[b];const y=hz+w+b*b*5;g.fillRect(i,y,1,R-y)}}
+  g.fillStyle='#E8EFFB';for(let i=0;i<C/2;i++)g.fillRect(Math.floor(r()*C),hz+5+Math.floor(r()*(R-hz)),2,1);
+  // cabin
+  const cx=Math.max(2,tx-HW-27),cy=hz-9;
+  g.fillStyle='#6B3E2A';g.fillRect(cx+2,cy,22,15);g.fillStyle='#55301F';for(let j=2;j<15;j+=3)g.fillRect(cx+2,cy+j,22,1);
+  for(let j=0;j<9;j++){g.fillStyle=j<7?'#EEF3FC':'#B9C9EA';g.fillRect(cx+12-Math.round(j*1.6),cy-9+j,2+Math.round(j*3.2),1)}
+  g.fillStyle='#7A4A35';g.fillRect(cx+18,cy-11,3,6);g.fillStyle='#EEF3FC';g.fillRect(cx+17,cy-12,5,1);
+  g.fillStyle='#FFD98C';g.fillRect(cx+5,cy+4,6,5);g.fillStyle='#55301F';g.fillRect(cx+8,cy+4,1,5);g.fillStyle='#2E1A12';g.fillRect(cx+15,cy+5,5,10);
+}
+function paintTree(){
+  tr.width=HW*2+3;tr.height=TH;const g=tr.getContext('2d'),r=seeded(99),tl=TH/N,m=HW+1;
+  for(let y=0;y<TH;y++){const h=Math.max(.6,half(y)),k=Math.floor(y/tl),t=(y-k*tl)/tl;
+    for(let i=-Math.round(h);i<=Math.round(h);i++){const q=i/h+(r()-.5)*.35;let c=q<-.35?'#1A6B52':q<.35?'#218364':'#34A47F';
+      if(k&&t<.2)c='#0F4637';if(t>.72&&Math.abs(i)>h-3-r()*3)c='#EEF4FD';g.fillStyle=c;g.fillRect(m+i,y,1,1)}}
+  bulbs=[];for(let k=0;k<N;k++)for(let row=0;row<(k>1?2:1);row++){let n=0;for(let i=-HW;i<=HW;i+=6){const o=i+row*3,y=Math.round(k*tl+tl*(k>1?.3+row*.34:.6)+tl*.2*(1-(o/HW)**2));if(y<TH&&Math.abs(o)<half(y)-2)bulbs.push([o,y,n+++k*2+row])}}
+}
+function flake(y){return{x:Math.random()*C,y:y??-2,v:.25+Math.random()*.5,w:Math.random()*6,s:Math.random()<.25?2:1}}
+function boom(px,py){const c=PAL[S.lights];for(let i=0;i<46;i++){const a=i/46*6.283,v=.6+Math.random()*1.3;sparks.push({x:px,y:py,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,c:c[i%c.length]})}}
+const BOT=['..WW.........','..RRRRR......','...RRRRRRR...','..RRRRRRRRR..','..WWWWWWWWW..','..SSSSSSSSS..','..SNNNNNNNS..','..SNGNNNGNS..','..SNGNNNGNS..','..SNNGGGNNS..','..SSSSSSSSS..','...YYYYYYY...','..BBBBBYYBBSS','..BBBBBYYBB.S','..BBYBBBBBB.S','..BBBBBBBBB..','...SS...SS...','..SSS...SSS..'];
+const BC={W:'#fff',R:'#D9501F',S:'#D5E0F4',N:'#15213B',G:'#4CC195',B:'#2C5AA6',Y:'#F5C25A'};
+const STAR=['....Y....','....Y....','...YYY...','YYYYYYYYY','.YYYYYYY.','..YYYYY..','.YYY.YYY.','.Y.....Y.'];
+function draw(){
+  x.drawImage(bg,0,0);
+  for(const s of stars){const a=.45+.55*Math.sin(tick*.06+s[2]*40);if(a>.1){x.globalAlpha=a;x.fillStyle='#fff';x.fillRect(s[0],s[1],1,1)}}
+  if(S.aurora==='True'&&power){const t=tick*.012,m=(a,b,k)=>Math.round(a+(b-a)*k);for(let i=0;i<C;i++){
+    const ray=.6+.4*Math.sin(i/3.1+Math.sin(i/11+t)*3),h=Math.min(hz*.26,46)*(.75+.35*ray),y=hz*.17+Math.sin(i/47+t)*7+Math.sin(i/19-t*1.4)*3,k=.5+.5*Math.sin(i/60+t*.8);
+    x.fillStyle=`rgb(${m(76,134,k)},${m(215,150,k)},${m(160,240,k)})`;for(let q=0;q<8;q++){x.globalAlpha=.3*ray*(q/7)**1.6;x.fillRect(i,Math.round(y-h/2+h*q/8),1,Math.ceil(h/8))}}}
+  x.globalAlpha=1;
+  // chimney smoke
+  const cx=Math.max(2,tx-HW-27);x.fillStyle='#DCE6F8';for(let i=0;i<5;i++){const u=(tick*.25+i*7)%35;x.globalAlpha=.5*(1-u/35);x.fillRect(Math.round(cx+19+Math.sin(u/5)*2+u*.15),Math.round(hz-22-u*.7),2,2)}
+  // tree shadow, glow on the snow
+  x.globalAlpha=.35;x.fillStyle='#5E74A8';for(let j=-3;j<=3;j++){const w=Math.round(HW*.95*Math.sqrt(1-(j/4)**2));x.fillRect(tx-w,base+4+j,w*2,1)}
+  if(lit&&power){x.globalAlpha=.13;x.fillStyle='#FFD98C';for(let e=1;e<4;e++)for(let j=-3*e;j<=3*e;j++){const w=Math.round(HW*(.7+e*.2)*Math.sqrt(1-(j/(3*e+1))**2));x.fillRect(tx-w,base+4+j,w*2,1)}}
+  x.globalAlpha=1;x.fillStyle='#55301F';x.fillRect(tx-4,base-6,8,11);x.fillStyle='#7A4A35';x.fillRect(tx+1,base-6,3,11);
+  const top=base-TH-3,vis=Math.round(TH*grow);
+  if(vis)x.drawImage(tr,0,TH-vis,tr.width,vis,tx-HW-1,top+TH-vis,tr.width,vis);
+  if(!power&&vis){x.globalAlpha=.35;x.fillStyle='#0B1024';for(let y=0;y<TH;y++){const h=Math.round(half(y));x.fillRect(tx-h,top+y,h*2+1,1)}x.globalAlpha=1}
+  if(lit&&power){const p=PAL[S.lights];for(const[o,y,n]of bulbs){const c=p[n%p.length],on=(n+Math.floor(tick/12))%3;x.fillStyle=c;x.globalAlpha=on?.25:.1;x.fillRect(tx+o-2,top+y-2,6,6);x.globalAlpha=on?1:.55;x.fillRect(tx+o,top+y,2,2)}}
+  x.globalAlpha=1;
+  if(starOn&&S.star==='True'){if(power){x.fillStyle='#FFE7A8';for(const[r,a]of[[11,.08],[8,.12],[6,.15]]){x.globalAlpha=a+.03*Math.sin(tick*.1);for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j));x.fillRect(tx-w,top-2+j,w*2+1,1)}}x.globalAlpha=1}sprite(x,STAR,{Y:power?'#FFD866':'#7F7550'},tx-4,top-6)}
+  // robot
+  const bx=Math.min(C-15,tx+HW+4),hop=jump>0?Math.round(Math.abs(Math.sin(jump/6))*6):0,by=base-15-hop;
+  x.globalAlpha=.35;x.fillStyle='#5E74A8';x.fillRect(bx+1,base+2,11,2);x.globalAlpha=1;
+  sprite(x,BOT,BC,bx,by);x.fillStyle='#D5E0F4';const up=!power?0:Math.floor(tick/10)%2;x.fillRect(bx,by+(power?12:12),2,1);x.fillRect(bx-(up?1:0),by+(power?8:13),1,power?4:3);
+  if(tick%90<4){x.fillStyle='#15213B';x.fillRect(bx+4,by+7,1,2);x.fillRect(bx+8,by+7,1,2)}
+  x.globalAlpha=.8;x.fillStyle='#fff';for(const f of flakes)x.fillRect(Math.round(f.x),Math.round(f.y),f.s,f.s);
+  x.globalAlpha=1;for(const s of sparks){x.globalAlpha=Math.max(0,s.l);x.fillStyle=s.c;x.fillRect(Math.round(s.x),Math.round(s.y),2,2)}x.globalAlpha=1;
+}
+function step(){
+  tick++;if(jump>0)jump--;
+  const want=Math.round({gentle:60,flurry:170,blizzard:420}[S.snow]*Math.min(1.6,C*R/40000)),wind={gentle:.05,flurry:.2,blizzard:1.1}[S.snow];
+  for(let i=0;i<6&&flakes.length<want;i++)flakes.push(flake());
+  for(let i=flakes.length;i--;){const f=flakes[i];f.y+=f.v*(1+wind);f.x+=wind+Math.sin(tick*.04+f.w)*.2;if(f.x>C)f.x=0;if(f.y>R)flakes.length>want?flakes.splice(i,1):Object.assign(f,flake())}
+  for(let i=sparks.length;i--;){const s=sparks[i];s.x+=s.a;s.y+=s.b;s.b+=.025;s.l-=.02;if(s.l<=0)sparks.splice(i,1)}
+  if(grow<1&&growing)grow=Math.min(1,grow+.035);
+}
+let growing=1,last=0;
+function loop(t){if(t-last>33){last=t;step();draw()}requestAnimationFrame(loop)}
+const paint=()=>{if(still)draw()};
+const ro=new ResizeObserver(()=>{layout();draw()});ro.observe($('scene'));
+$('scene').addEventListener('click',e=>{if(e.target!==cv||still)return;const r=cv.getBoundingClientRect(),py=(e.clientY-r.top)/P;if(py<hz)boom((e.clientX-r.left)/P,py)});
+
+/* ---------- the program ---------- */
+const tok=(k,q)=>`<button class="tok" id="t-${k}" data-k="${k}" aria-label="${k}: ${S[k]}. Tap to change">${q?`"${S[k]}"`:S[k]}</button>`;
+const LN=[()=>'tree.grow()',()=>`tree.lights(${tok('lights',1)})`,()=>`tree.star(${tok('star')})`,()=>`sky.snow(${tok('snow',1)})`,()=>`sky.aurora(${tok('aurora')})`,()=>'print(<span class="s">"Merry Christmas, "</span>&nbsp;+ name)'];
+const BUGS=[
+ {l:1,t:()=>`tree.light("${S.lights}")`,e:"AttributeError: 'Tree' has no 'light'. Did you mean: 'lights'?",o:[['Change light to lights',1],['Buy a bigger tree',0],['Delete line 3',0]],h:'Read the last word of the error. Python is giving you a clue!'},
+ {l:2,t:()=>'tree.star(Ture)',e:"NameError: name 'Ture' is not defined. Did you mean: 'True'?",o:[['Take the star down',0],['Fix the spelling: Ture to True',1],['Add another star',0]],h:'Two letters swapped places. Which word looks odd?'},
+ {l:3,t:()=>`sky.snow("${S.snow}"`,e:"SyntaxError: '(' was never closed",o:[['Add more snow',0],['Remove the word sky',0],['Add ) at the end of line 5',1]],h:'Every ( needs a partner. Count them on line 5.'}];
+function code(on=-1){$('lines').innerHTML=LN.map((f,i)=>`<div class="ln${i===on?' on':''}${bug>=0&&BUGS[bug].l===i?' bad':''}">${bug>=0&&BUGS[bug].l===i?BUGS[bug].t():f()}</div>`).join('')}
+const say=(t,b)=>{$('out').textContent=t;$('out').className='out'+(b?' bad':'')};
+const hello=()=>`Merry Christmas, ${S.name}`;
+function who(){S.name=$('name').value.trim()||'friend';$('who').textContent=S.name;if(bug<0&&!busy)say(hello())}
+$('name').addEventListener('input',who);
+$('lines').addEventListener('click',e=>{const b=e.target.closest('.tok');if(!b||busy)return;const k=b.dataset.k,o=OPT[k];S[k]=o[(o.indexOf(S[k])+1)%o.length];code();$('t-'+k).focus();paint()});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){
+  if(busy)return;if(bug>=0){say(BUGS[bug].e,1);return}
+  if(still){say(hello());draw();return}
+  busy=1;$('run').disabled=$('brk').disabled=true;grow=lit=starOn=growing=0;say('Running…');
+  await wait(250);code(0);growing=1;await wait(1150);code(1);lit=1;await wait(550);code(2);starOn=1;await wait(550);code(3);await wait(400);code(4);await wait(400);code(5);
+  say(hello());party();await wait(700);busy=0;code();$('run').disabled=$('brk').disabled=false}
+function party(){jump=57;if(still)return;[0,350,700].forEach((d,i)=>setTimeout(()=>boom(tx+(i-1)*HW*1.1,Math.max(14,base-TH-4+i%2*14)),d))}
+let nb=0;
+function breakIt(){if(busy)return;bug=nb++%BUGS.length;power=0;code();const b=BUGS[bug];say(b.e,1);$('brk').disabled=true;
+  $('fix').hidden=false;$('fix').innerHTML='<p>The lights went out! Which fix brings them back?</p>'+b.o.map((o,i)=>`<button id="f${i}" data-r="${o[1]}">${o[0]}</button>`).join('');paint()}
+$('fix').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r==='1'){bug=-1;power=1;$('fix').hidden=true;$('brk').disabled=false;code();say('You fixed it! '+hello());party();paint();$('run').focus()}
+  else{b.classList.add('no');say(BUGS[bug].e+'\nHint: '+BUGS[bug].h,1)}});
+$('out').style.whiteSpace='pre-line';$('run').onclick=run;$('brk').onclick=breakIt;
+
+/* ---------- presents ---------- */
+const G=[
+ {n:'Think',a:'#2C5AA6',b:'#F5C25A',h:'<p>It’s Christmas Eve. Santa’s robot helper is one toy short, and two kids asked for the same one. Zip asked first. Max has never had a present before.</p><p><b>Who gets the toy, and why?</b> Pick a side and defend it at dinner tonight. There’s no right answer.</p>'},
+ {n:'Code',a:'#1C7558',b:'#FFFFFF',h:'<p>These two lines of Python draw a tree made of stars.</p><pre>for row in range(1, 8):\n    print(" " * (8 - row) + "*" * (row * 2 - 1))</pre><p><b>Your turn:</b> change both 8s to 12. What happens to the tree?</p>'},
+ {n:'Build',a:'#D9501F',b:'#FFFFFF',h:'<p>Write step-by-step instructions for drawing a snowman. Hand them to someone at home. They must do <b>exactly</b> what you wrote and nothing else.</p><p>Did it come out funny? You’ve found a bug! Fix your steps and try again.</p>'},
+ {n:'Play',a:'#E9A92A',b:'#D9501F',h:'<p>Ask a grown-up to teach you a game they loved when they were your age. Play it once.</p><p>Now change <b>one rule</b> together and play again. That’s how game designers work.</p>'}];
+$('gifts').innerHTML=G.map((g,i)=>`<button class="gift" id="g${i}" data-i="${i}" aria-label="Open the ${g.n} present"><svg viewBox="0 0 14 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="${g.a}" d="M1 6h12v7H1z"/><path fill="#15213B" opacity=".22" d="M1 6h12v1H1zM11 7h2v6h-2z"/><path fill="${g.b}" d="M6 6h2v7H6z"/><g class="lid"><path fill="${g.a}" d="M0 3h14v3H0z"/><path fill="#fff" opacity=".25" d="M0 3h14v1H0z"/><path fill="${g.b}" d="M6 3h2v3H6zM3 0h3v1h2V0h3v2H9v1H5V2H3z"/></g></svg>${g.n}</button>`).join('');
+$('gifts').addEventListener('click',e=>{const b=e.target.closest('.gift');if(!b)return;b.classList.add('open');const g=G[b.dataset.i];$('dt').textContent=g.n;$('db').innerHTML=g.h;$('dlg').showModal()});
+$('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* ---------- chiptune Jingle Bells (1857) ---------- */
+const NT={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,g:392};
+const TUNE='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4'.split(' ');
+let ac,timer;
+function stop(){clearTimeout(timer);if(ac)ac.close().catch(()=>{});ac=null;$('mus').textContent='♪ Play music';$('mus').setAttribute('aria-pressed','false')}
+$('mus').onclick=()=>{if(ac)return stop();
+  try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{})}catch(e){say('Music isn’t available in this browser.');return}
+  const out=ac.createGain();out.gain.value=.09;out.connect(ac.destination);let t=ac.currentTime+.1;const q=.29,t0=t;
+  const note=(f,at,d,type,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g).connect(out);o.start(at);o.stop(at+d)};
+  for(const n of TUNE){const d=parseFloat(n.slice(1))*q;note(NT[n[0]],t,d*.95,'square',.6);t+=d}
+  for(let b=t0,i=0;b<t-.1;b+=q*2,i++)note(i%2?196:130.81,b,q*1.4,'triangle',1.2);
+  $('mus').textContent='■ Stop music';$('mus').setAttribute('aria-pressed','true');timer=setTimeout(stop,(t-ac.currentTime+.3)*1000)};
+
+/* ---------- start ---------- */
+function start(d){if(d&&d.S){for(const k in OPT)if(OPT[k].includes(d.S[k]))S[k]=d.S[k];$('name').value=String(d.S.name||'coders').slice(0,18)}who();code();layout();draw();if(!still)requestAnimationFrame(loop)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:{...S}}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
